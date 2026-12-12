@@ -1,0 +1,6 @@
+{
+  "appId": "com.bismillah.carwash",
+  "appName": "Bismillah Car Wash",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

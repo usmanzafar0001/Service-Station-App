@@ -1,0 +1,20 @@
+{
+  "name": "bismillah-car-wash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bismillah Service Station - Car Wash Management (Android)",
+  "scripts": {
+    "postinstall": "node -e \"const f=require('fs');f.mkdirSync('www',{recursive:true});f.mkdirSync('assets',{recursive:true});f.copyFileSync('index.html','www/index.html');f.copyFileSync('icon.png','assets/icon.png')\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/share": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
