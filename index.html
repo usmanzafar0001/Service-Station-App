@@ -95,7 +95,7 @@ td{padding:11px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}tr:las
 .lm.warn{background:var(--badbg);color:var(--bad)}
 #bm{margin:0;padding:0;border:0}
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 18px}.tpc .tph{display:flex;align-items:center;gap:10px;margin-bottom:6px}.tpc .tph .mut{margin-left:auto;font-size:12px}.tpc .big{font-size:26px;font-weight:800;margin:2px 0 10px}.okc{color:var(--ok)}.badc{color:var(--bad)}.sh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:20px 0 10px}.sh .mut{font-weight:600;font-size:13px}.sh.bad{color:var(--bad)}.nol{color:var(--mut,#64748b);font-size:13px;margin:0 0 8px}
-.pfs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pf{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-family:inherit;cursor:pointer;transition:.15s}.pf span{font-size:12px;font-weight:700;color:var(--mut)}.pf b{font-size:15px}.pf.p b{color:var(--ok)}.pf.u{text-align:right;align-items:flex-end}.pf.u b{color:var(--bad)}.pf.p.on{background:var(--okbg);border-color:var(--ok)}.pf.u.on{background:var(--badbg);border-color:var(--bad)}.ttb{display:none}
+.pfs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pf{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-family:inherit;cursor:pointer;transition:.15s}.pf span{font-size:12px;font-weight:700;color:var(--mut)}.pf b{font-size:15px}.pf.p b{color:var(--ok)}.pf.u{text-align:right;align-items:flex-end}.pf.u b{color:var(--bad)}.pf.p.on{background:var(--okbg);border-color:var(--ok)}.pf.u.on{background:var(--badbg);border-color:var(--bad)}.cpx{width:130px;padding:8px 12px;border-radius:999px;font-size:14px}.ttb{display:none}
 @media(max-width:760px){.ttb{display:flex;width:100%;margin-bottom:14px}.ttb button{flex:1;padding:10px 6px}.tx.off{display:none!important}}
 .chk{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-weight:500;cursor:pointer;font-size:13px}.chk input{width:18px;height:18px;margin:0;accent-color:var(--acc)}input:disabled{opacity:.55;cursor:not-allowed}.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--okbg);color:var(--ok)}.pill.no{background:var(--badbg);color:var(--bad)}button.pill{border:0;cursor:pointer;font-family:inherit}.rc{position:relative;overflow:hidden}.rc.paid::after{content:"PAID";position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-20deg);font-size:62px;font-weight:800;letter-spacing:.12em;color:rgba(22,163,74,.6);border:6px solid rgba(22,163,74,.6);border-radius:12px;padding:0 20px;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc .tt{font-size:17px;padding-top:4px}.rc .tt b:last-child{color:#0b5ea8}.rc .ft{text-align:center;font-weight:600}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;font-weight:600}
@@ -148,7 +148,7 @@ body.local .lo{display:none!important}
 <div class="c"><div class="ct">Vehicle</div><div class="row"><button class="opt on" id="vc" onclick="vt('car')"><i data-i="car"></i> Car</button><button class="opt" id="vb" onclick="vt('bike')"><i data-i="bike"></i> Bike</button></div></div>
 <div class="c"><div class="ct">Number plate scan</div><div class="row"><button class="btn" onclick="$('sc').click()"><i data-i="camera"></i> Scan number plate</button><input type="file" id="sc" accept="image/*" capture="environment" hidden onchange="scan(this.files[0]);this.value=''"><span id="ss" class="sm"></span></div></div>
 <div class="c" id="bcard" style="display:none"><div class="ct">Bike model</div><div class="chips" id="bm"></div></div>
-<div class="c" id="dcard"><div class="ct">Details</div><div class="g2">
+<div class="c" id="dcard"><div class="ct">Details</div><div id="pnd" style="display:none"></div><div class="g2">
 <div><label>Plate number *</label><input id="pl" placeholder="BWP-0839 13" autocapitalize="characters" autocomplete="off" oninput="fm(this,fPl);plHint()"><label class="chk"><input type="checkbox" id="af" onchange="applied(this.checked)"> Applied for (no plate number yet)</label></div><div><label>Model (optional)</label><div class="chips" id="cmw" style="margin:0 0 8px;padding:0;border:0"></div><input id="md" placeholder="Suzuki Cultus" oninput="fm(this,fN);rCm()"></div><div><label>Customer name (optional)</label><input id="cu" oninput="fm(this,fN);gSync()"><div id="gw"></div></div><div><label>Customer phone (optional)</label><input id="ph" type="tel" inputmode="tel" placeholder="0300-1234567" oninput="fm(this,fPh)"></div>
 </div><div class="hint" id="plh"></div></div>
 <div class="c"><div class="ct">Services</div><div id="sl"></div></div>
@@ -156,7 +156,7 @@ body.local .lo{display:none!important}
 </div>
 <div class="side">
 <div class="c"><div class="ct">Notes</div><textarea id="nt" rows="2"></textarea></div>
-<div class="c tot"><div class="sub" style="margin:0">Total</div><div class="big" id="tt">Rs. 0</div><div class="err" id="er"></div><button class="btn lg" id="sb" onclick="saveE()"><i data-i="check"></i> Save</button></div>
+<div class="c tot"><div class="sub" style="margin:0">Total</div><div class="big" id="tt">Rs. 0</div><div id="rcvw" style="margin:14px 0 4px"><label>Amount received now (optional)</label><input id="rcvn" type="number" inputmode="decimal" min="0" placeholder="0" oninput="rvU()"><div class="sub" id="rcvb" style="margin:6px 0 0"></div><div id="rcvm" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"><button type="button" class="opt on" id="rm-cash" onclick="rpm('cash')">Cash</button><button type="button" class="opt" id="rm-wallet" onclick="rpm('wallet')">JazzCash / EasyPaisa</button><button type="button" class="opt" id="rm-bank" onclick="rpm('bank')">Bank Account</button></div></div><div class="err" id="er"></div><button class="btn lg" id="sb" onclick="saveE()"><i data-i="check"></i> Save</button></div>
 </div></div>
 </section>
 
@@ -179,14 +179,19 @@ body.local .lo{display:none!important}
 <div class="dn"><button class="btn b2" onclick="shiftP(-1)" aria-label="Pichla"><i data-i="cl"></i></button><button class="btn b2" onclick="DOFF=0;rDash()">Today</button><button class="btn b2" id="dnx" onclick="shiftP(1)" aria-label="Agla"><i data-i="cr"></i></button></div></div>
 <div class="tabs" id="tb"></div>
 <div class="g3" id="dk"></div><div class="g3" id="ds"></div>
-<div class="g2" style="margin-bottom:14px"><div class="c" style="margin:0"><div class="ct">Cars vs bikes</div><div id="dv"></div></div><div class="c" style="margin:0"><div class="ct">Top services</div><div id="dsv"></div></div></div>
+<div class="g2" style="margin-bottom:14px"><div class="c" style="margin:0"><div class="ct">Cars vs bikes</div><div id="dv"></div></div><div class="c" style="margin:0"><div class="ct">Top services (Cars)</div><div id="dsv"></div></div></div>
 <div class="g2" style="margin-bottom:14px"><div class="c" style="margin:0"><div class="ct">Expenses by section</div><div id="dxs"></div></div><div class="c" style="margin:0"><div class="ct">Payment method</div><div id="dpm"></div></div></div>
 <div class="c" id="dcw"><div class="ct">Income and expenses</div><div class="lg2"><span><i></i>Income</span><span><i class="x"></i>Expenses</span></div><div id="dc"></div></div>
 <div class="c"><div class="ct">Entries</div><div class="tw" id="dt2"></div></div>
+<div class="c" id="stc"><div class="ct">Customer statement (udhaar)</div><div class="sub" style="margin:0 0 12px">Customer aur dinon ki range chunein. Us ki saari entries ek table mein aati hain, total ke saath. PNG ek tap se download ya share hoti hai.</div>
+<div class="row" style="align-items:flex-end;margin-bottom:10px"><div style="flex:2;min-width:160px"><label>Customer</label><select id="st_c" onchange="rSt()"></select></div><div style="flex:1;min-width:130px"><label>From</label><input type="date" id="st_f" onchange="rSt()"></div><div style="flex:1;min-width:130px"><label>To</label><input type="date" id="st_t" onchange="rSt()"></div><div style="flex:1;min-width:130px"><label>Show</label><select id="st_s" onchange="rSt()"><option value="all">All entries</option><option value="unpaid">Unpaid only</option></select></div></div>
+<div class="chips" style="margin:0 0 12px;padding:0;border:0"><button type="button" class="chip" onclick="stR(7)">Last 7 days</button><button type="button" class="chip" onclick="stR(15)">Last 15 days</button><button type="button" class="chip" onclick="stR(30)">Last 30 days</button><button type="button" class="chip" onclick="stR(0)">This month</button></div>
+<div id="stk"></div><div class="tw" id="stt"></div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="stDl()"><i data-i="receipt"></i> Download PNG</button><button class="btn b2" onclick="stShare()"><i data-i="upload"></i> Share</button></div></div>
 </section>
 
 <section class="pg" id="p-rec">
-<div class="ph"><div><h1>All records</h1><div class="sub" id="rs"></div></div><button class="btn b2" onclick="exp1('csv')"><i data-i="download"></i> Export CSV</button></div>
+<div class="ph"><div><h1>All records</h1><div class="sub" id="rs"></div></div><div class="row"><button class="btn b2" onclick="exp1('csv')"><i data-i="download"></i> Export CSV</button><button class="btn b2" onclick="recPng()"><i data-i="receipt"></i> Export PNG</button></div></div>
 <div class="c row"><div style="flex:2;min-width:180px"><label>Search</label><input id="rq" placeholder="Plate, naam, phone ya model" oninput="rRecF()"></div><div style="flex:1;min-width:110px"><label>Type</label><select id="rv" onchange="rRecF()"><option value="all">All</option><option value="car">Cars</option><option value="bike">Bikes</option></select></div><div style="flex:1;min-width:110px"><label>Status</label><select id="rp" onchange="rRecF()"><option value="all">All</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select></div><div style="flex:1;min-width:130px"><label>Se</label><input type="date" id="rf" onchange="rRecF()"></div><div style="flex:1;min-width:130px"><label>Tak</label><input type="date" id="rt" onchange="rRecF()"></div></div>
 <div class="c tw" id="rt2"></div><div id="rm" style="display:none;justify-content:center;margin-top:6px"></div>
 </section>
@@ -206,6 +211,9 @@ body.local .lo{display:none!important}
 <div class="c"><div class="ct">Bike models</div><div class="sub" style="margin:0 0 12px">These models can be selected on a bike entry. Add a new model here.</div><div class="chips" id="sbl" style="margin:0 0 12px;padding:0;border:0"></div><div class="row"><input id="sbn" placeholder="New model, e.g. Honda 125" style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter'){event.preventDefault();addBm()}"><button class="btn b2" onclick="addBm()"><i data-i="plus"></i> Add</button></div></div>
 <div class="c"><div class="ct">Customer checks</div><div class="sub" style="margin:0 0 12px">Each check appears below the customer name on New Entry. Ticking it fills in the name and phone automatically, and those customers' entries are shown separately on the Today page.</div><div id="sgl"></div><button class="btn b2" onclick="addG()" style="margin-top:8px"><i data-i="plus"></i> Add new check</button><div class="sub" style="margin:10px 0 0">Don't forget to press "Save settings" below.</div></div>
 <div class="c"><div class="ct">Extra services</div><div class="sub" style="margin:0 0 12px">These appear in the "Extra services" dropdown on New Entry. The price is entered on each entry.</div><div class="chips" id="sxl" style="margin:0 0 12px;padding:0;border:0"></div><div class="row"><input id="sxn" placeholder="New service, e.g. Engine Wash" style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter'){event.preventDefault();addXs()}"><button class="btn b2" onclick="addXs()"><i data-i="plus"></i> Add</button></div></div>
+<div class="c"><div class="ct">Google Sheet sync</div><div class="sub" style="margin:0 0 12px">Har entry, payment aur expense saath saath aap ki Google Sheet mein chali jati hai (app se sheet ki taraf). Internet na ho to baad mein khud chali jati hai.</div>
+<label>Web app link</label><input id="gsu" placeholder="https://script.google.com/macros/s/.../exec" autocapitalize="none" autocorrect="off" spellcheck="false"><label style="margin-top:10px">Secret</label><input id="gss" placeholder="Script mein likha hua secret" autocapitalize="none" autocorrect="off" spellcheck="false">
+<div class="row" style="margin:12px 0"><button class="btn" onclick="gsSave()"><i data-i="check"></i> Save &amp; connect</button><button class="btn b2" onclick="gsAll()">Poora data dobara bhejein</button><button class="btn b2" onclick="gsOff()">Band karein</button></div><div id="gsst" class="sub" style="margin:0"></div></div>
 <div class="c"><div class="ct">Theme</div><div class="row"><button class="btn b2" onclick="theme('auto')">Auto</button><button class="btn b2" onclick="theme('light')"><i data-i="sun"></i> Light</button><button class="btn b2" onclick="theme('dark')"><i data-i="moon"></i> Dark</button></div></div>
 <div class="c"><div class="ct">Import old data (Backup JSON)</div><div class="sub" style="margin:0 0 10px">Choose a Backup (JSON) file from the old page or paste its text.</div><input type="file" accept=".json,application/json" onchange="impF(this.files[0])"><textarea id="imt" rows="4" placeholder="Or paste JSON here" style="margin-top:10px"></textarea><button class="btn b2" style="margin-top:10px" onclick="impGo()"><i data-i="upload"></i> Import</button><div class="err" id="ime"></div></div>
 <div class="c" id="xo" style="display:none"><div class="ct">Copy &amp; paste into a file</div><textarea id="xt" rows="8" readonly onfocus="this.select()"></textarea></div>
@@ -213,7 +221,7 @@ body.local .lo{display:none!important}
 
 <section class="pg" id="p-rcpt">
 <div class="np ph"><div><h1>Receipt</h1><div class="sub">Receipt type chunein, phir Print karein</div></div>
-<div class="row"><div class="tabs" id="rsel" style="margin:0"><button data-r="0" class="on" onclick="rsel(0)">Normal receipt</button><button data-r="1" onclick="rsel(1)">Paid receipt</button></div><button class="btn" onclick="window.print()"><i data-i="print"></i> Print</button><button class="btn bg" onclick="wa()"><i data-i="chat"></i> WhatsApp</button><button class="btn b2" onclick="go('new')"><i data-i="plus"></i> New entry</button><button class="btn b2" onclick="go('carpet')"><i data-i="layers"></i> Carpets</button></div></div>
+<div class="row"><div class="tabs" id="rsel" style="margin:0"><button data-r="0" class="on" onclick="rsel(0)">Normal receipt</button><button data-r="1" onclick="rsel(1)">Paid receipt</button></div><button class="btn" onclick="window.print()"><i data-i="print"></i> Print</button><button class="btn bg" onclick="wa()"><i data-i="chat"></i> WhatsApp</button><button class="btn b2" onclick="rcDl()"><i data-i="receipt"></i> Download PNG</button><button class="btn b2" onclick="rcShare()"><i data-i="upload"></i> Share</button><button class="btn b2" onclick="go('new')"><i data-i="plus"></i> New entry</button><button class="btn b2" onclick="go('carpet')"><i data-i="layers"></i> Carpets</button></div></div>
 <div class="rc" id="rc"></div>
 </section>
 </main>
@@ -221,7 +229,7 @@ body.local .lo{display:none!important}
 <div class="ov" id="mo" onclick="more(false)" style="z-index:30"></div>
 <div class="sheet" id="ms"></div>
 <div id="tw"></div>
-<div class="ov" id="cb"><div class="c" style="max-width:340px;margin:0;width:100%"><div id="cm" style="font-size:15px;font-weight:600;margin-bottom:16px"></div><div id="cpw" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px"><button class="opt on" id="cp-cash" onclick="cpm('cash')">Cash</button><button class="opt" id="cp-wallet" onclick="cpm('wallet')">JazzCash / EasyPaisa</button><button class="opt" id="cp-bank" onclick="cpm('bank')">Bank Account</button></div><div class="row" style="justify-content:flex-end"><button class="btn b2" onclick="cy(false)">Cancel</button><button class="btn bd" onclick="cy(true)">Haan, karein</button></div></div></div>
+<div class="ov" id="cb"><div class="c" style="max-width:340px;margin:0;width:100%"><div id="cm" style="font-size:15px;font-weight:600;margin-bottom:16px"></div><div id="cpa" style="display:none;margin-bottom:14px"><label>Amount received (Rs.)</label><input id="cpai" type="number" inputmode="decimal" min="0"></div><div id="cpw" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px"><button class="opt on" id="cp-cash" onclick="cpm('cash')">Cash</button><button class="opt" id="cp-wallet" onclick="cpm('wallet')">JazzCash / EasyPaisa</button><button class="opt" id="cp-bank" onclick="cpm('bank')">Bank Account</button></div><div class="row" style="justify-content:flex-end"><button class="btn b2" onclick="cy(false)">Cancel</button><button class="btn bd" onclick="cy(true)">Haan, karein</button></div></div></div>
 <div id="lgn"><div class="lbox"><div class="ltop"><img id="lg3" alt=""><h1>Bismillah Service Station</h1><p>Car · Bike · Carpet management</p></div><div class="lbody"><label>Username</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off"><label style="margin-top:12px">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div class="err" id="le"></div><button class="btn lg" id="lb" style="margin-top:16px" onclick="login()">Login</button></div></div></div>
 <script>
 const SV={halfWash:'Half Wash',fullWash:'Full Wash',withDiesel:'With Diesel',withoutDiesel:'Without Diesel',intOwner:'Interior Polish (Owner)',intCust:'Interior Polish (Customer)',extOwner:'Exterior Polish (Owner)',extCust:'Exterior Polish (Customer)'};
@@ -287,7 +295,7 @@ if(k==='cw_emp')v.forEach((x,i)=>{if(!x.id)x.id='m'+Date.now()+i});
 CACHE[k]=v;
 if(SINGLE.has(k)){const j=JSON.stringify(v);if(SNAP[k]!==j){SNAP[k]=j;qp({op:'up',kind:k,id:k,data:v})}}
 else{const old=SNAP[k]||new Map(),nw=new Map();v.forEach(x=>{const id=String(x.id),j=JSON.stringify(x);nw.set(id,j);if(old.get(id)!==j)qp({op:'up',kind:k,id,data:x})});old.forEach((_,id)=>{if(!nw.has(id))qp({op:'del',kind:k,id})});SNAP[k]=nw}
-saveLocal(k)}
+saveLocal(k);if(k==='cw_e'||k==='cw_c'||k==='cw_x')gsKick()}
 async function flush(){if(FL||!SB||!UID)return;FL=true;
 try{while(PQ.length){let r,n=1;const o=PQ[0];
 if(o.op==='up'){const b=[];while(b.length<100&&PQ[b.length]&&PQ[b.length].op==='up')b.push(PQ[b.length]);n=b.length;r=await SB.from('records').upsert(b.map(x=>({owner:UID,kind:x.kind,id:x.id,data:x.data})),{onConflict:'owner,kind,id'})}
@@ -345,7 +353,7 @@ function plHint(){if(V=='bike'||$('af').checked)return;const h=$('plh'),v=fPl($(
 const l=E().slice().reverse().find(e=>e.plate===v);if(!l){h.style.display='none';return}LAST=l;h.style.display='flex';
 h.innerHTML=`<div>${ic('repeat',16)} Purana customer: <b>${esc(l.cust||l.model||l.plate)}</b> · ${l.svc.map(sn).join(', ')} · ${R(l.total)}</div><div class="row"><button class="btn b2" onclick="useLast(0)">Details bharein</button><button class="btn b2" onclick="useLast(1)">Wohi services</button></div>`}
 function useLast(all){const l=LAST;if(!l)return;if(!$('md').value)$('md').value=l.model||'';if(!$('cu').value)$('cu').value=l.cust||'';if(!$('ph').value)$('ph').value=l.phone||'';
-if(all){if(l.v!==V)vt(l.v);SEL=new Map();XT=[];l.items.forEach(([k,p])=>{if(SV[k]){if(op(k).includes(p))SEL.set(k,p)}else if(String(k).startsWith('x:'))XT.push([String(k).slice(2),p])});rXt();rSl()}toast(all?'Pichli services laga di':'Purani details bhar di')}
+if(all){if(l.v!==V)vt(l.v);SEL=new Map();XT=[];l.items.forEach(([k,p])=>{if(SV[k]){SEL.set(k,p)}else if(String(k).startsWith('x:'))XT.push([String(k).slice(2),p])});rXt();rSl()}toast(all?'Pichli services laga di':'Purani details bhar di')}
 const BMD=['CD 70','CD 100','CG 125','CG 150','CD 200','Suzuki','YBR','Other'],bms=()=>{const l=S().bm;return Array.isArray(l)&&l.length?l:BMD},pl2=e=>e.plate||e.model||'—';
 const CMD=['Honda','Toyota','Suzuki','Hyundai','Kia','Nissan','Daihatsu','Changan','MG'],cms=()=>{const l=S().cm;return Array.isArray(l)?l:CMD};
 const cmCur=()=>{const v=($('md').value||'').toLowerCase();return cms().find(c=>v==c.toLowerCase()||v.startsWith(c.toLowerCase()+' '))};
@@ -362,29 +370,84 @@ const isP=x=>x.paid!==false;
 function eMode(){const on=!!EID;$('nh').textContent=on?'Edit entry':'New entry';$('sb').innerHTML=ic('check')+(on?' Update':' Save');const eb=$('eb');eb.style.display=on?'flex':'none';eb.innerHTML=on?`<div><b>Entry edit ho rahi hai.</b> Nai service chunein ya rate badlein, phir Update dabayein.</div><button class="btn b2" onclick="cancelEdit()">Cancel</button>`:''}
 function clearForm(){setTimeout(rCm,0);$('pl').value=$('md').value=$('cu').value=$('ph').value=$('nt').value='';$('plh').style.display='none';LAST=null;SEL=new Map();XT=[];rXt();BM='';rBm();setTimeout(rCm,0);pm('');$('af').checked=false;applied(false);gSync();rSl()}
 function cancelEdit(){EID=null;eMode();clearForm()}
-function editE(id){setTimeout(rCm,0);const e=E().find(x=>x.id==id);if(!e)return;vt(e.v);if(e.v=='bike'){BM=e.model||'';rBm()}EID=id;const af=e.plate==='Applied For';$('af').checked=af;applied(af);if(!af)$('pl').value=e.plate;$('md').value=e.model||'';$('cu').value=e.cust||'';$('ph').value=e.phone||'';gSync();$('nt').value=e.note||'';pm(e.pay||'');gPay();SEL=new Map(e.items.filter(i=>!String(i[0]).startsWith('x:')));XT=e.items.filter(i=>String(i[0]).startsWith('x:')).map(i=>[String(i[0]).slice(2),i[1]]);rXt();rSl();eMode();go('new')}
+function editE(id){setTimeout(rCm,0);const e=E().find(x=>x.id==id);if(!e)return;vt(e.v);if(e.v=='bike'){BM=e.model||'';rBm()}EID=id;const af=e.plate==='Applied For';$('af').checked=af;applied(af);if(!af)$('pl').value=e.plate;$('md').value=e.model||'';$('cu').value=e.cust||'';$('ph').value=e.phone||'';gSync();$('nt').value=e.note||'';pm(e.pay||'');$('rcvn').value='';gPay();SEL=new Map(e.items.filter(i=>!String(i[0]).startsWith('x:')));XT=e.items.filter(i=>String(i[0]).startsWith('x:')).map(i=>[String(i[0]).slice(2),i[1]]);rXt();rSl();eMode();go('new')}
 function applied(on){const p=$('pl');if(on){p.value='';p.disabled=true;p.placeholder='Applied For';$('plh').style.display='none';LAST=null}else{p.disabled=false;p.placeholder='BWP-0839 13'}}
 function cps(v){CPS=v}
-const stb=(k,x)=>isP(x)?'<span class="pill">'+ic('check',14)+' Paid</span>':`<button class="pill no" onclick="markPaid('${k}','${x.id}')">${ic('clock',14)} Unpaid · Mark paid</button>`;
+const recv=x=>isP(x)?x.total:Math.min(x.total,x.rcv||0),bal=x=>isP(x)?0:Math.max(0,x.total-(x.rcv||0));
+const stb=(k,x)=>isP(x)?'<span class="pill">'+ic('check',14)+' Paid</span>':`<button class="pill no" onclick="markPaid('${k}','${x.id}')">${ic('clock',14)} ${(x.rcv||0)>0?'Balance '+R(bal(x))+' · Receive':'Unpaid · Mark paid'}</button>`;
 let CPM='cash';function cpm(m){CPM=m;['cash','wallet','bank'].forEach(x=>$('cp-'+x).classList.toggle('on',x==m))}
-function markPaid(k,id){const key=k=='e'?'cw_e':'cw_c',x0=ld(key,[]).find(y=>y.id==id);if(!x0)return;const need=!x0.pay&&k=='e';ask('Payment mil gayi? Paid mark karein.',()=>{const l=ld(key,[]),x=l.find(y=>y.id==id);if(!x)return;const n=new Date();x.paid=true;x.paidAt=D(n)+' '+hm(n);if(need)x.pay=CPM;sv(key,l);toast('Paid mark ho gaya');const p=document.querySelector('.pg.on').id.slice(2),y=window.scrollY;go(p);window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))});if(need){cpm('');$('cpw').style.display='grid'}}
+function markPaid(k,id){const key=k=='e'?'cw_e':'cw_c',x0=ld(key,[]).find(y=>y.id==id);if(!x0)return;const need=!x0.pay&&k=='e',b0=bal(x0);
+ask('Payment receive karein. Total '+R(x0.total)+(b0<x0.total?', baqi '+R(b0):'')+'.',()=>{const l=ld(key,[]),x=l.find(y=>y.id==id);if(!x)return;const bl=bal(x);let am=Math.round(parseFloat($('cpai').value)||0);if(am<=0||am>bl)am=bl;const n=new Date();x.rcv=(x.rcv||0)+am;if(need)x.pay=CPM;(x.ph=x.ph||[]).push({a:am,d:D(n),t:hm(n),m:x.pay||''});
+if(x.rcv>=x.total){x.paid=true;x.paidAt=D(n)+' '+hm(n);toast('Paid mark ho gaya')}else toast(R(am)+' mil gaye. Baqi '+R(x.total-x.rcv));
+sv(key,l);const p=document.querySelector('.pg.on').id.slice(2),y=window.scrollY;go(p);window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));try{rPnd()}catch(e){}});
+$('cpa').style.display='block';$('cpai').value=b0;if(need){cpm('');$('cpw').style.display='grid'}}
 const PL={cash:'Cash',wallet:'JazzCash/EasyPaisa',bank:'Bank Account',card:'Card',online:'Online'},pn=k=>k?(PL[k]||k):'Pending';
 function pm(m){P=m;['cash','wallet','bank'].forEach(x=>{const e=$('m-'+x);if(e)e.classList.toggle('on',x==m)})}
 function tot(){return[...SEL.values()].reduce((s,p)=>s+(p||0),0)+XT.reduce((s,x)=>s+x[1],0)}
 function rSl(){$('sl').innerHTML=K.filter(k=>op(k).length).map(k=>{const o=op(k),on=SEL.has(k),c=SEL.get(k),rg=o.length>1?R(o[0])+' – '+R(o[o.length-1]):R(o[0]);
-return `<div class="sv ${on?'on':''}" onclick="tg('${k}')"><span class="l"><span class="ck">${ic('check',14)}</span>${SV[k]}</span><b>${on?(c!=null?R(c):'Rate chunein'):rg}</b></div>`+(on&&o.length>1?`<div class="chips">${o.map(p=>`<button class="chip ${c==p?'on':''}" onclick="pk('${k}',${p})">${R(p)}</button>`).join('')}</div>`:'')}).join('')||empty('Is gaari ke liye koi price set nahi. Settings mein prices likhein.');$('tt').textContent=R(tot())}
+return `<div class="sv ${on?'on':''}" onclick="tg('${k}')"><span class="l"><span class="ck">${ic('check',14)}</span>${SV[k]}</span><b id="rb-${k}">${on?(c!=null?R(c):'Select rate'):rg}</b></div>`+(on?`<div class="chips">${o.length>1?o.map(p=>`<button class="chip ${c==p?'on':''}" onclick="pk('${k}',${p})">${R(p)}</button>`).join(''):''}<input class="cpx" type="number" inputmode="numeric" min="0" placeholder="Other rate" value="${c!=null&&!o.includes(c)?c:''}" oninput="pc('${k}',this.value)" onclick="event.stopPropagation()"></div>`:'')}).join('')||empty('Is gaari ke liye koi price set nahi. Settings mein prices likhein.');$('tt').textContent=R(tot());rvU()}
 const XSD=['Dry Cleaning','General Service','Compound Polish'],xsl=()=>{const l=S().xs;return Array.isArray(l)&&l.length?l:XSD};
+
+/* ---- Pending balance alert on New Entry ---- */
+const nz=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function pendFor(){const pl=nz($('pl').value),ph=($('ph').value||'').replace(/\D/g,''),cu=($('cu').value||'').trim().toLowerCase();
+return E().filter(e=>bal(e)>0&&e.id!==EID&&((pl&&pl!=='APPLIEDFOR'&&nz(e.plate)===pl)||(ph.length>=7&&(e.phone||'').replace(/\D/g,'')===ph)||(cu&&(e.cust||'').trim().toLowerCase()===cu))).sort((p,q)=>(p.date+p.time).localeCompare(q.date+q.time))}
+function rPnd(){const w=$('pnd');if(!w)return;const l=pendFor();if(!l.length){w.style.display='none';w.innerHTML='';return}
+const t=l.reduce((q,e)=>q+bal(e),0);w.style.display='block';
+w.innerHTML=`<div style="background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px 14px;margin:0 0 14px"><div style="font-weight:700;margin-bottom:6px">⚠ Pending balance: ${R(t)}</div>${l.slice(0,5).map(e=>`<div class="row" style="align-items:center;justify-content:space-between;font-size:13px;margin-top:6px"><span>${esc(e.date)} · ${esc(pl2(e))} · ${R(bal(e))} baqi${(e.rcv||0)>0?' (total '+R(e.total)+')':''}</span><button type="button" class="btn b2" style="padding:4px 12px" onclick="markPaid('e','${e.id}')">Receive</button></div>`).join('')}${l.length>5?'<div style="font-size:12px;margin-top:6px">...aur '+(l.length-5)+' entries</div>':''}</div>`}
+document.addEventListener('input',e=>{if(e.target&&['pl','cu','ph'].includes(e.target.id))rPnd()});
 let GPT=[];
 const gps=()=>{const s=S();if(Array.isArray(s.gp))return s.gp;return[{id:'g1',name:s.rn||'Ayyaz Rental Car',phone:s.rp||''}]};
 const grpOf=e=>{const g=gps();return g.find(x=>x.id===e.grp)||(e.grp?null:g.find(x=>e.cust&&x.name.trim().toLowerCase()==String(e.cust).trim().toLowerCase()))||null};
 function rGw(){const w=$('gw');if(!w)return;const g=gps(),cur=gSync(1);w.innerHTML=g.map(x=>`<label class="chk"><input type="checkbox" data-g="${esc(x.id)}" ${cur&&cur.id===x.id?'checked':''} onchange="gTick(this)"> ${esc(x.name)}</label>`).join('')}
-function gPay(){}
-function gSync(q){const v=($('cu').value||'').trim().toLowerCase(),f=v?gps().find(x=>x.name.trim().toLowerCase()==v):null;if(q)return f;document.querySelectorAll('#gw input').forEach(c=>c.checked=!!f&&c.dataset.g===f.id);gPay()}
+function gPay(){rPnd()}
+function gSync(q){const v=($('cu').value||'').trim().toLowerCase(),f=v?gps().find(x=>x.name.trim().toLowerCase()==v):null;if(q)return f;document.querySelectorAll('#gw input').forEach(c=>c.checked=!!f&&c.dataset.g===f.id);rPnd()}
 function gTick(c){const g=gps().find(x=>x.id===c.dataset.g);if(!g)return;if(c.checked){document.querySelectorAll('#gw input').forEach(o=>{if(o!==c)o.checked=false});$('cu').value=g.name;$('ph').value=g.phone||''}else{if($('cu').value==g.name)$('cu').value='';if(g.phone&&$('ph').value==g.phone)$('ph').value=''}gPay()}
 function rGset(){$('sgl').innerHTML=GPT.map((g,i)=>`<div class="row" style="margin-bottom:8px;align-items:flex-end"><div style="flex:2;min-width:150px"><label>Check / customer name</label><input value="${esc(g.name)}" placeholder="Ayyaz Rental Car" oninput="GPT[${i}].name=fN(this.value);this.value=GPT[${i}].name"></div><div style="flex:1;min-width:130px"><label>Phone</label><input type="tel" inputmode="tel" value="${esc(g.phone||'')}" placeholder="0300-1234567" oninput="GPT[${i}].phone=fPh(this.value);this.value=GPT[${i}].phone"></div><button class="btn b2" onclick="delG(${i})" title="Hatayein" style="color:var(--bad)">✕</button></div>`).join('')||'<div class="mut">Koi check nahi.</div>'}
 function addG(){GPT.push({id:'g'+Date.now().toString(36),name:'',phone:''});rGset()}
 function delG(i){GPT.splice(i,1);rGset()}
 function xVis(){const c=$('xcard');if(c)c.style.display=(V=='bike'&&!XT.length)?'none':''}
+/*RV*/
+/* ---- Amount received at entry time ---- */
+function rpm(m){P=m;['cash','wallet','bank'].forEach(x=>{const e=$('rm-'+x);if(e)e.classList.toggle('on',x==m)})}
+function rvU(){const i=$('rcvn');if(!i)return;const t=tot(),o=EID?E().find(x=>x.id==EID):null,pr=o?Math.min(o.total,o.rcv!=null?o.rcv:(isP(o)?o.total:0)):0,ex=Math.round(parseFloat(i.value)||0),bl=Math.max(0,t-pr);
+const am=Math.min(ex,bl),rest=bl-am,hasPay=!!(o&&o.pay);
+$('rcvb').innerHTML=!t?'':ex>bl?'<span style="color:var(--bad)">Amount total se zyada hai. Sirf '+R(bl)+' lagega.</span>':(pr?'Pehle mil chuke: '+R(pr)+'. ':'')+(am>0?(rest>0?'Balance baqi: <b style="color:var(--bad)">'+R(rest)+'</b>':'<b style="color:var(--ok)">Poori payment</b>'):(bl>0?'Abhi kuch nahi diya to <b>unpaid</b> save hogi. Baqaya: '+R(bl):''));
+$('rcvm').style.display=am>0&&!hasPay?'grid':'none';if(am>0&&!hasPay&&!P)rpm('cash');if(!(am>0))P=hasPay?P:''}
+/*GS*/
+/* ---- Google Sheet sync (one-way: app -> Sheet) ---- */
+const GSK='cw_gs',GSH='cw_gh';
+const gsGet=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}};
+const gsPut=c=>{try{localStorage.setItem(GSK,JSON.stringify(c))}catch(e){}};
+const gsSnap=()=>{try{return JSON.parse(localStorage.getItem(GSH)||'{}')}catch(e){return{}}};
+const gsSnapPut=s=>{try{localStorage.setItem(GSH,JSON.stringify(s))}catch(e){}};
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)+':'+s.length};
+const stt=e=>isP(e)?'Paid':(e.rcv||0)>0?'Part paid':'Unpaid';
+function gsTables(){const T={Entries:{},Carpets:{},Expenses:{},Payments:{}};
+E().forEach(e=>{T.Entries[e.id]=[String(e.id),e.date,tm(e.time),e.v=='car'?'Car':'Bike',e.plate||'',e.model||'',e.cust||'',e.phone||'',(grpOf(e)||{}).name||'',e.items.map(i=>sn(i[0])+' Rs. '+i[1]).join(', '),e.total,recv(e),bal(e),stt(e),isP(e)||(e.rcv||0)>0?pn(e.pay):'',e.note||'',e.paidAt||''];
+const ph=e.ph&&e.ph.length?e.ph:(isP(e)?[{a:e.total,d:(e.paidAt||e.date).slice(0,10),t:(e.paidAt||'').slice(11)||e.time,m:e.pay}]:[]);ph.forEach((p,i)=>{T.Payments[e.id+'#'+i]=[e.id+'#'+i,p.d,tm(p.t),'Vehicle',(e.plate||e.model||'')+(e.cust?' / '+e.cust:''),p.a,pn(p.m)]})});
+C().forEach(c=>{T.Carpets[c.id]=[String(c.id),c.date,tm(c.time),c.name||'',c.phone||'',(c.rows||[]).map(r=>r[0]+'x'+r[1]+' ft x'+r[2]).join(', '),Math.round((c.area||0)*100)/100,c.rate,c.total,recv(c),bal(c),stt(c)];
+const ph=c.ph&&c.ph.length?c.ph:(isP(c)?[{a:c.total,d:(c.paidAt||c.date).slice(0,10),t:(c.paidAt||'').slice(11)||c.time,m:c.pay}]:[]);ph.forEach((p,i)=>{T.Payments[c.id+'#c'+i]=[c.id+'#c'+i,p.d,tm(p.t),'Carpet',c.name||'',p.a,pn(p.m)]})});
+X().forEach(x=>{T.Expenses[x.id]=[String(x.id),x.date,tm(x.time),(SEC[x.sec||'other']||[])[1]||'Other',x.cat||'',x.emp||x.sub||x.item||'',x.litres||'',x.rate||'',Number(x.amt),x.desc||'']});return T}
+function gsDiff(){const T=gsTables(),sn0=gsSnap(),d={};let n=0;for(const t in T){const old=sn0[t]||{},up=[],dl=[];for(const id in T[t]){if(old[id]!==hsh(JSON.stringify(T[t][id])))up.push(id)}for(const id in old)if(!(id in T[t]))dl.push(id);d[t]={up,dl};n+=up.length+dl.length}return{T,d,n,sn:sn0}}
+let GSB=0,GST=null;
+function gsKick(ms){const c=gsGet();if(!c.url||!c.on)return;clearTimeout(GST);GST=setTimeout(()=>gsRun(),ms||2000)}
+async function gsPost(c,msg){const r=await fetch(c.url,{method:'POST',body:JSON.stringify({token:c.secret,...msg})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Sheet ne jawab nahi diya');return j}
+async function gsRun(){if(GSB)return;const c=gsGet();if(!c.url||!c.on)return;if(navigator.onLine===false){gsUI();return}
+GSB=1;gsUI();try{const{T,d,sn}=gsDiff();for(const t in d){const cur=sn[t]||(sn[t]={});
+for(let i=0;i<d[t].up.length;i+=120){const ids=d[t].up.slice(i,i+120);await gsPost(c,{op:'upsert',table:t,rows:ids.map(id=>T[t][id])});ids.forEach(id=>cur[id]=hsh(JSON.stringify(T[t][id])));gsSnapPut(sn)}
+for(let i=0;i<d[t].dl.length;i+=200){const ids=d[t].dl.slice(i,i+200);await gsPost(c,{op:'delete',table:t,ids});ids.forEach(id=>delete cur[id]);gsSnapPut(sn)}}
+const c2=gsGet();c2.last=Date.now();c2.err='';gsPut(c2)}catch(e){const c2=gsGet();c2.err=String(e.message||e);gsPut(c2);setTimeout(()=>gsKick(),60000)}finally{GSB=0;gsUI()}}
+function gsUI(){const el=$('gsst');if(!el)return;const c=gsGet();if(!c.url){el.innerHTML='<span class="mut">Abhi connect nahi hai.</span>';return}
+let n=0;try{n=gsDiff().n}catch(e){}
+el.innerHTML=(c.on?'<b style="color:var(--ok)">Connected</b>':'<b>Band hai</b>')+(GSB?' · bhej raha hai...':'')+(c.last?' · Last sync: '+new Date(c.last).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+(n?' · Baqi bhejna: '+n:(c.last?' · Sab sheet mein hai':''))+(c.err?'<div style="color:var(--bad);margin-top:6px">Error: '+esc(c.err)+'</div>':'')}
+function rGs(){const c=gsGet();$('gsu').value=c.url||'';$('gss').value=c.secret||'';gsUI()}
+async function gsSave(){const url=$('gsu').value.trim(),secret=$('gss').value.trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){toast('Link galat lagta hai. Apps Script ka Web app link paste karein.',1);return}if(!secret){toast('Secret likhein',1);return}
+const c={url,secret,on:true,last:0,err:''};gsPut(c);$('gsst').textContent='Test ho raha hai...';
+try{const j=await gsPost(c,{op:'ping'});toast('Connect ho gaya: '+(j.name||'Sheet'));gsSnapPut({});gsRun()}catch(e){c.on=false;c.err='Connect nahi hua: '+String(e.message||e);gsPut(c);gsUI();toast('Connect nahi hua',1)}}
+function gsAll(){const c=gsGet();if(!c.url){toast('Pehle link save karein',1);return}gsSnapPut({});gsRun();toast('Poora data dobara bheja ja raha hai')}
+function gsOff(){ask('Sheet sync band karein? Sheet mein pehle se gaya data wahin rahe ga.',()=>{gsPut({});gsSnapPut({});rGs();toast('Sync band')})}
+setInterval(()=>gsKick(500),90000);addEventListener('online',()=>gsKick(800));
 function rXt(){xVis();const l=xsl(),s=$('xsel');if(s){const c=s.value;s.innerHTML='<option value="">Service chunein…</option>'+l.map(x=>`<option>${esc(x)}</option>`).join('');s.value=l.includes(c)?c:''}
 $('xl').innerHTML=XT.map((x,i)=>`<span class="chip">${esc(x[0])} · ${R(x[1])} <b onclick="delXt(${i})" style="color:var(--bad);cursor:pointer;margin-left:4px" title="Hatayein">✕</b></span>`).join('')}
 function addXt(){const n=$('xsel').value,p=parseFloat($('xpr').value);if(!n){toast('Extra service chunein',1);return}if(!(p>0)){toast('Price likhein',1);return}XT.push([n,Math.round(p)]);$('xsel').value='';$('xpr').value='';$('er').textContent='';rXt();rSl()}
@@ -395,19 +458,21 @@ function addXs(){const v=($('sxn').value||'').trim().replace(/\s+/g,' ');if(!v)r
 function delXs(i){const l=xsl().slice();if(l.length<=1){toast('Kam az kam ek service rakhein',1);return}ask('Ye extra service list se hata dein? Purani entries rahengi.',()=>{l.splice(i,1);saveXs(l);toast('Service hata di')})}
 function tg(k){if(SEL.has(k))SEL.delete(k);else{const o=op(k);SEL.set(k,o.length==1?o[0]:null)}rSl()}
 function pk(k,p){SEL.set(k,p);rSl()}
+function pc(k,v){const n=Math.round(parseFloat(v));SEL.set(k,n>0?n:null);const o=op(k),r=$('rb-'+k);if(r)r.textContent=n>0?R(n):'Select rate';const w=r&&r.closest('.sv').nextElementSibling;if(w)w.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',o.includes(n)&&c.textContent.replace(/\D/g,'')==String(n)));$('tt').textContent=R(tot());rvU()}
 function saveE(){const AF=$('af').checked,pl=AF?'Applied For':$('pl').value.trim();if(V!='bike'&&!pl){$('er').textContent='Plate number zaroori hai.';return}if(V=='bike'&&!BM){$('er').textContent='Bike model chunein.';return}if(!SEL.size&&!XT.length){$('er').textContent='Kam az kam ek service chunein.';return}if([...SEL.values()].some(p=>p==null)){$('er').textContent='Har service ka rate chunein.';return}$('er').textContent='';
 if(BUSY)return;BUSY=1;setTimeout(()=>BUSY=0,900);
 const n=new Date(),e={id:Date.now().toString(),v:V,plate:AF?'Applied For':fPl(pl),model:fN($('md').value.trim()),cust:fN($('cu').value.trim()),phone:fPh($('ph').value.trim()),date:D(n),time:hm(n),grp:(gSync(1)||{}).id,svc:[...SEL.keys()].concat(XT.map(x=>'x:'+x[0])),pay:P,paid:false,note:$('nt').value.trim(),items:[...SEL].concat(XT.map(x=>['x:'+x[0],x[1]])),total:tot()};
 const a=E(),was=EID;
 if(V=='bike'){const o0=was&&a.find(x=>x.id==was);Object.assign(e,{plate:o0?o0.plate||'':'',cust:o0?o0.cust||'':'',phone:o0?o0.phone||'':'',model:BM})}
-if(was){const i=a.findIndex(x=>x.id==was);if(i>=0){const o=a[i];Object.assign(e,{id:o.id,date:o.date,time:o.time,paid:o.paid!==false?o.paid:false});if(o.paidAt)e.paidAt=o.paidAt;a[i]=e}else a.push(e)}else a.push(e);
-sv('cw_e',a);EID=null;eMode();go('today');toast(was?'Entry update ho gayi':'Entry save ho gayi');$('pl').value=$('md').value=$('cu').value=$('ph').value=$('nt').value='';$('plh').style.display='none';LAST=null;SEL=new Map();XT=[];rXt();BM='';rBm();pm('');$('af').checked=false;applied(false);gSync();rCm();rSl()}
+if(was){const i=a.findIndex(x=>x.id==was);if(i>=0){const o=a[i];Object.assign(e,{id:o.id,date:o.date,time:o.time,paid:o.paid!==false?o.paid:false,pay:o.pay||''});if(o.paidAt)e.paidAt=o.paidAt;if(o.ph)e.ph=o.ph;if(o.rcv!=null)e.rcv=o.rcv;if(isP(o)&&e.total>o.total){e.paid=false;e.rcv=o.rcv!=null?o.rcv:o.total;delete e.paidAt}a[i]=e}else a.push(e)}else a.push(e);
+const ex=Math.round(parseFloat($('rcvn').value)||0);if(ex>0){const bl=Math.max(0,e.total-(e.rcv||0)),am=Math.min(ex,bl);if(am>0){if(!e.pay)e.pay=P||'cash';e.rcv=(e.rcv||0)+am;(e.ph=e.ph||[]).push({a:am,d:D(n),t:hm(n),m:e.pay});if(e.rcv>=e.total){e.paid=true;e.paidAt=D(n)+' '+hm(n)}}}
+sv('cw_e',a);EID=null;eMode();go('today');toast(was?'Entry update ho gayi':'Entry save ho gayi');$('pl').value=$('md').value=$('cu').value=$('ph').value=$('nt').value='';$('plh').style.display='none';LAST=null;SEL=new Map();XT=[];rXt();BM='';rBm();pm('');$('rcvn').value='';P='';$('af').checked=false;applied(false);gSync();rCm();rSl()}
 function waTxt(s,lines,total,extra){return ['*'+s.name+'*',s.addr,s.phone,''].concat(lines,['','*Total: '+R(total)+'*'],extra||[],['','Shukriya! Thank you!']).join('\n')}
-function rcRender(o){const s=o.s;RC={t:o.t,p:o.phone||''};
+function rcRender(o){const s=o.s;RC={t:o.t,p:o.phone||'',id:String((o.meta[0]||[])[1]||'').replace(/<[^>]*>/g,'')};
 $('rc').innerHTML=`<div class="rh"><img src="${LG}" alt=""><b>${esc(s.name)}</b><div>${esc(s.addr)}</div><div>${esc(s.phone)}</div></div><hr>${o.meta.map(m=>`<div class="r"><span>${m[0]}</span><span>${m[1]}</span></div>`).join('')}<hr>${o.items.map(i=>`<div class="r"><span>${i[0]}</span><span>${i[1]}</span></div>`).join('')}<hr><div class="r tt"><b>Total</b><b>${R(o.total)}</b></div>${o.note?`<div style="margin-top:8px;color:#555">${esc(o.note)}</div>`:''}<hr><div class="ft">شکریہ! Thank you!</div>`;rsel(o.paid===false?0:1);go('rcpt')}
 function rcpt(e){const s=S(),nm=e.items.map(i=>[sn(i[0]),R(i[1])]);
 const meta=[['Receipt #','<b>'+e.id.slice(-6)+'</b>'],['Date',esc(e.date)+' '+esc(tm(e.time))],['Vehicle',(e.v=='car'?'Car':'Bike')+' '+esc(pl2(e))]];
-if(e.model&&e.plate)meta.push(['Model',esc(e.model)]);if(e.cust)meta.push(['Customer',esc(e.cust)]);if(e.phone)meta.push(['Phone',esc(e.phone)]);meta.push(['Payment',esc(pn(e.pay))]);
+if(e.model&&e.plate)meta.push(['Model',esc(e.model)]);if(e.cust)meta.push(['Customer',esc(e.cust)]);if(e.phone)meta.push(['Phone',esc(e.phone)]);meta.push(['Payment',esc(pn(e.pay))]);if(!isP(e)&&(e.rcv||0)>0)meta.push(['Received',R(recv(e))],['Balance','<b>'+R(bal(e))+'</b>']);
 const lines=['Receipt #'+e.id.slice(-6),'Date: '+e.date+' '+tm(e.time),'Vehicle: '+(e.v=='car'?'Car':'Bike')+' '+pl2(e),''].concat(nm.map(i=>i[0]+': '+i[1]));
 rcRender({s,meta,paid:e.paid,items:nm,total:e.total,note:e.note,phone:e.phone,t:waTxt(s,lines,e.total)})}
 function viewR(id){const e=E().find(x=>x.id==id);if(e)rcpt(e)}
@@ -417,7 +482,7 @@ const kpi=(l,v,i,c)=>`<div class="c st"><i class="ico ${c||''}">${ic(i,22)}</i><
 function rToday(){const t=D(),a=E().filter(e=>e.date==t).reverse(),ct=C().filter(e=>e.date==t),ex=X().filter(x=>x.date==t).reduce((q,x)=>q+Number(x.amt),0),inc=a.concat(ct).reduce((s,e)=>s+e.total,0);$('tdl').textContent=dd(t);
 const hr=new Date().getHours(),gr=hr<12?'Subah bakhair':hr<17?'Assalam o Alaikum':'Shaam bakhair';
 $('hero').innerHTML=`<div class="hs">Today income</div><div class="hb">${R(inc)}</div><div class="hr"><div><b>${R(ex)}</b><span>Expenses</span></div><div><b>${R(inc-ex)}</b><span>Profit</span></div></div></div>`;
-const sm=r=>{const p=r.filter(isP).reduce((s,x)=>s+x.total,0),u=r.filter(x=>!isP(x)).reduce((s,x)=>s+x.total,0);return{n:r.length,p,u,t:p+u,np:r.filter(isP).length,nu:r.filter(x=>!isP(x)).length}};
+const sm=r=>{const p=r.reduce((s,x)=>s+recv(x),0),u=r.reduce((s,x)=>s+bal(x),0);return{n:r.length,p,u,t:p+u,np:r.filter(isP).length,nu:r.filter(x=>!isP(x)).length}};
 const gl=gps(),ga={},go_={};gl.forEach(g=>{ga[g.id]=[];go_[g.id]=[]});const ag=a.filter(e=>{const g=grpOf(e);if(g){ga[g.id].push(e);return false}return true});const cars=ag.filter(e=>e.v=='car'),bikes=ag.filter(e=>e.v=='bike'),sc=sm(cars),sb=sm(bikes),sk=sm(ct),sa=sm(a.concat(ct));
 const up=E().filter(e=>!isP(e)),uc=C().filter(x=>!isP(x)),us=up.concat(uc).reduce((s,x)=>s+x.total,0),old=up.filter(e=>e.date<t).reverse(),oldc=uc.filter(x=>x.date<t);
 const oag=old.filter(e=>{const g=grpOf(e);if(g){go_[g.id].push(e);return false}return true});const oc=oag.filter(e=>e.v=='car'),ob=oag.filter(e=>e.v=='bike'),G=gl.filter(g=>ga[g.id].length||go_[g.id].length),hasK=ct.length||oldc.length;
@@ -449,11 +514,11 @@ $('dk').innerHTML=[kpi('Income',R(inc),'trend','ok'),kpi('Expenses',R(ex),'walle
 $('ds').innerHTML=[kpi('Vehicles',a.length,'car'),kpi('Carpet income',R(ci),'layers','ok'),kpi('Carpets',cs.reduce((q,x)=>q+x.rows.reduce((p,r)=>p+(parseInt(r[2])||0),0),0),'layers','warn')].join('');
 const c=a.filter(x=>x.v=='car').length,b=a.length-c,n=a.length||1;
 $('dv').innerHTML=[['car','Cars',c],['bike','Bikes',b]].map(x=>`<div class="kv"><span>${ic(x[0],16)} ${x[1]}</span><b>${x[2]}</b></div><div class="bar"><i style="width:${Math.round(x[2]/n*100)}%"></i></div>`).join('');
-const sc={};a.forEach(x=>x.svc.forEach(k=>sc[k]=(sc[k]||0)+1));const t=Object.entries(sc).sort((p,q)=>q[1]-p[1]).slice(0,5);
+const sc={};a.filter(x=>x.v=='car').forEach(x=>x.svc.forEach(k=>sc[k]=(sc[k]||0)+1));const t=Object.entries(sc).sort((p,q)=>q[1]-p[1]).slice(0,5);
 $('dsv').innerHTML=t.length?t.map(x=>`<div class="kv" style="margin-bottom:8px"><span>${sn(x[0])}</span><b>${x[1]}x</b></div>`).join(''):empty('No data');
 const xsum={};xs.forEach(x=>{const k=x.sec||'other';xsum[k]=(xsum[k]||0)+Number(x.amt)});const xl=Object.entries(xsum).sort((p,q)=>q[1]-p[1]);
 $('dxs').innerHTML=xl.length?xl.map(([k,v])=>`<div class="kv"><span>${SEC[k][0]} ${SEC[k][1]}</span><b>${R(v)}</b></div><div class="bar r"><i style="width:${Math.round(v/ex*100)}%"></i></div>`).join(''):empty('Koi kharcha nahi');
-const ps={};a.forEach(x=>{if(x.pay)ps[x.pay]=(ps[x.pay]||0)+x.total});const pl=Object.entries(ps).sort((p,q)=>q[1]-p[1]),pt=a.reduce((q,x)=>q+x.total,0)||1;
+const ps={};a.forEach(x=>{const v=recv(x);if(x.pay&&v>0)ps[x.pay]=(ps[x.pay]||0)+v});const pl=Object.entries(ps).sort((p,q)=>q[1]-p[1]),pt=a.reduce((q,x)=>q+x.total,0)||1;
 $('dpm').innerHTML=pl.length?pl.map(([k,v])=>`<div class="kv"><span>${esc(pn(k))}</span><b>${R(v)}</b></div><div class="bar"><i style="width:${Math.round(v/pt*100)}%"></i></div>`).join(''):empty('No data');
 const g={},yr=DPER=='yearly',key=d=>yr?d.slice(0,7):d,gg=k=>g[k]||(g[k]={i:0,e:0});
 a.concat(cs).forEach(x=>gg(key(x.date)).i+=x.total);xs.forEach(x=>gg(key(x.date)).e+=Number(x.amt));
@@ -461,7 +526,7 @@ const ks=Object.keys(g).sort(),mx=Math.max(1,...ks.map(k=>Math.max(g[k].i,g[k].e
 const lb=k=>yr?fd(k+'-01',{month:'short'}):DPER=='weekly'?fd(k,{weekday:'short'}):k.slice(8);
 $('dcw').style.display=DPER!='daily'&&ks.length?'block':'none';
 $('dc').innerHTML=ks.map(k=>`<div class="bc" title="${k}: ${R(g[k].i)} / ${R(g[k].e)}"><div class="bars"><i style="height:${Math.max(3,Math.round(g[k].i/mx*100))}%"></i><i class="x" style="height:${g[k].e?Math.max(3,Math.round(g[k].e/mx*100)):0}%"></i></div>${lb(k)}</div>`).join('');
-$('dt2').innerHTML=a.length?tbl(a.slice().reverse().slice(0,30)):empty('Is period mein koi entry nahi')}
+$('dt2').innerHTML=a.length?tbl(a.slice().reverse().slice(0,30)):empty('Is period mein koi entry nahi');rSt()}
 const tbl=a=>`<table><thead><tr><th>Date</th><th></th><th>Plate</th><th>Services</th><th>Amount</th><th>Pay</th></tr></thead><tbody>${a.map(e=>`<tr><td>${e.date}</td><td>${ic(e.v=='car'?'car':'bike',16)}</td><td><span class="plate">${esc(pl2(e))}</span></td><td class="sv2">${e.svc.map(sn).join(', ')}</td><td class="amt">${R(e.total)}</td><td>${esc(pn(e.pay))}</td></tr>`).join('')}</tbody></table>`;
 function fil(){const q=$('rq').value.toLowerCase(),v=$('rv').value,sp=$('rp').value,f=$('rf').value,t=$('rt').value;
 return E().slice().reverse().filter(e=>(v=='all'||e.v==v)&&(sp=='all'||(sp=='paid')==isP(e))&&(!f||e.date>=f)&&(!t||e.date<=t)&&(!q||e.plate.toLowerCase().includes(q)||e.cust.toLowerCase().includes(q)||(e.phone||'').includes(q)||(e.model||'').toLowerCase().includes(q)))}
@@ -510,7 +575,7 @@ $('xs').textContent=a.length+' expenses · '+R(tot(a));
 $('xl').innerHTML=a.length?a.map(x=>{const k=sc(x),icn=k=='other'?(IC[x.cat]||'📦'):SEC[k][0],t=k=='employee'?esc(x.emp)+' · Salary':k=='bill'?esc(x.sub):k=='grocery'?esc(x.item||'Grocery')+(x.qty?' · '+esc(x.qty):''):k=='diesel'?'Diesel'+(x.litres?' · '+x.litres+' L'+(x.rate?' @ '+R(x.rate):''):''):esc(x.cat);
 return `<div class="c ent li"><div class="lf"><div class="vi" style="background:var(--badbg);font-size:20px">${icn}</div><div><b>${t}</b><div class="sm">${dd(x.date,x.time)}${x.desc?' · '+esc(x.desc):''}</div></div></div><div class="row" style="align-items:center"><b style="color:var(--bad);font-size:16px">${R(x.amt)}</b><button class="btn bd" onclick="delX('${x.id}')" aria-label="Delete">${ic('trash',16)}</button></div></div>`}).join(''):empty('Koi expense nahi')}
 let _ok=null;function ask(m,f){_ok=f;$('cm').textContent=m;$('cb').style.display='flex'}
-function cy(r){$('cb').style.display='none';$('cpw').style.display='none';const f=_ok;_ok=null;if(r&&f)f()}
+function cy(r){$('cb').style.display='none';$('cpw').style.display='none';$('cpa').style.display='none';const f=_ok;_ok=null;if(r&&f)f()}
 let CR=[{l:'',w:'',q:1}];
 const crow=x=>`<div class="c ent li"><div class="lf"><div class="vi">${ic('layers',22)}</div><div><div><b>${esc(x.name)}</b> <span class="mut">${esc(x.phone)}</span></div><div class="sm">${dd(x.date,x.time)} · ${x.area.toFixed(2)} sq ft · ${R(x.rate)}/sq ft</div></div></div><div class="row" style="align-items:center"><span class="amt">${R(x.total)}</span>${stb('c',x)}<button class="btn b2" onclick="viewC('${x.id}')">${ic('receipt',16)} Receipt</button><button class="btn bd" onclick="delC('${x.id}')" aria-label="Delete">${ic('trash',16)}</button></div></div>`;
 function rRows(){$('c_rows').innerHTML=CR.map((r,i)=>`<div class="row" style="margin-bottom:10px"><div style="flex:1;min-width:84px"><label>Length (ft)</label><input type="number" inputmode="decimal" min="0" step="0.01" value="${r.l}" oninput="CR[${i}].l=this.value;cc()"></div><div style="flex:1;min-width:84px"><label>Width (ft)</label><input type="number" inputmode="decimal" min="0" step="0.01" value="${r.w}" oninput="CR[${i}].w=this.value;cc()"></div><div style="flex:1;min-width:70px"><label>Quantity</label><input type="number" inputmode="numeric" min="1" value="${r.q}" oninput="CR[${i}].q=this.value;cc()"></div><div class="sm" style="min-width:90px;padding-bottom:12px" id="c_a${i}"></div>${CR.length>1?`<button class="btn bd" onclick="CR.splice(${i},1);rRows()" aria-label="Hatayein">✕</button>`:''}</div>`).join('');cc()}
@@ -529,13 +594,122 @@ rcRender({s,meta,paid:e.paid,items,total:e.total,phone:e.phone,t:waTxt(s,lines,e
 function viewC(id){const e=C().find(x=>x.id==id);if(e)rcptC(e)}
 function delC(id){ask('Entry delete karein?',()=>{sv('cw_c',C().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
 function delX(id){ask('Delete?',()=>{sv('cw_x',X().filter(x=>x.id!=id));toast('Expense delete ho gaya');rX()})}
+
+/* ---- Receipt as PNG: draw #rc onto a canvas (works offline) ---- */
+function rcCanvas(){const rc=$('rc'),W=520,PAD=26,sc=2,paid=rc.classList.contains('paid'),F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';
+const img=new Image();img.src=LG;
+return (img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>{
+const lay=(ctx,draw)=>{let y=PAD;const IW=W-PAD*2;
+const wrap=(t,w)=>{const out=[];String(t).split('\n').forEach(p=>{let l='';p.split(/\s+/).forEach(wd=>{const x=l?l+' '+wd:wd;if(l&&ctx.measureText(x).width>w){out.push(l);l=wd}else l=x});out.push(l)});return out};
+const txt=(t,x,yy,al,col,f)=>{if(!draw)return;ctx.font=f;ctx.fillStyle=col;ctx.textAlign=al;ctx.fillText(t,x,yy)};
+for(const n of rc.children){
+if(n.classList.contains('rh')){const im=n.querySelector('img');if(im&&img.naturalWidth){if(draw){ctx.save();ctx.beginPath();ctx.arc(W/2,y+40,40,0,7);ctx.clip();ctx.drawImage(img,W/2-40,y,80,80);ctx.restore()}}y+=96;
+const b=n.querySelector('b');ctx.font='700 21px '+F;wrap(b?b.textContent:'',IW).forEach(l=>{txt(l,W/2,y+6,'center','#111','700 21px '+F);y+=26});y+=2;
+[...n.children].filter(c=>c.tagName=='DIV').forEach(d=>{ctx.font='14px '+F;wrap(d.textContent,IW).forEach(l=>{txt(l,W/2,y+4,'center','#555','14px '+F);y+=20})});y+=6}
+else if(n.tagName=='HR'){y+=6;if(draw){ctx.save();ctx.strokeStyle='#999';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(PAD,y);ctx.lineTo(W-PAD,y);ctx.stroke();ctx.restore()}y+=14}
+else if(n.classList.contains('r')){const tt=n.classList.contains('tt'),f=(tt?'700 20px ':'15px ')+F,sp=n.querySelectorAll('span,b'),L=sp[0]?sp[0].textContent:'',Rr=sp[1]?sp[1].textContent:'';ctx.font=f;const rw=ctx.measureText(Rr).width,ls=wrap(L,Math.max(80,IW-rw-14));
+ls.forEach((l,i)=>{txt(l,PAD,y+16,'left','#111',f);if(i==0)txt(Rr,W-PAD,y+16,'right','#111',(tt?'700 20px ':'600 15px ')+F);y+=tt?28:23});y+=3}
+else if(n.classList.contains('ft')){y+=4;txt(n.textContent.trim(),W/2,y+18,'center','#444','16px '+F);y+=30}
+else{ctx.font='14px '+F;wrap(n.textContent,IW).forEach(l=>{txt(l,PAD,y+16,'left','#555','14px '+F);y+=20});y+=6}}
+return y+PAD};
+const m=document.createElement('canvas').getContext('2d'),H=Math.ceil(lay(m,false));
+const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const ctx=c.getContext('2d');ctx.scale(sc,sc);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);lay(ctx,true);
+if(paid){ctx.save();ctx.translate(W/2,H*0.52);ctx.rotate(-0.38);ctx.globalAlpha=.2;ctx.strokeStyle=ctx.fillStyle='#0a8f4e';ctx.lineWidth=6;ctx.font='900 78px '+F;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText('PAID').width+40;ctx.strokeRect(-w/2,-52,w,104);ctx.fillText('PAID',0,4);ctx.restore()}
+return c})}
+function rcBlob(){return rcCanvas().then(c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('png')),'image/png')))}
+const rcName=()=>'receipt-'+(RC.id||D())+'-'+D()+'.png';
+const b64=bl=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(bl)});
+async function rcNative(bl,share,nm0){const Pl=Capacitor.Plugins||{},F=Pl.Filesystem,Sh=Pl.Share,nm=nm0||rcName(),d=await b64(bl);const r=await F.writeFile({path:'CarWash/'+nm,data:d,directory:'CACHE',recursive:true});
+let saved='';if(!share){try{await F.writeFile({path:'CarWash/'+nm,data:d,directory:'DOCUMENTS',recursive:true});saved='Documents/CarWash/'+nm}catch(e){}}
+if(share||!saved){if(Sh)await Sh.share({title:'Receipt',url:r.uri,dialogTitle:'Receipt share karein'});else toast('Share available nahi',1)}else toast('Phone mein save: '+saved)}
+async function rcDl(){try{const bl=await rcBlob();if(isNative()&&(Capacitor.Plugins||{}).Filesystem){await rcNative(bl,false);return}
+const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=rcName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Receipt PNG download ho gayi')}catch(e){toast('PNG nahi ban saki',1)}}
+async function rcShare(){try{const bl=await rcBlob();if(isNative()&&(Capacitor.Plugins||{}).Filesystem){await rcNative(bl,true);return}
+const f=new File([bl],rcName(),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Receipt'});return}
+toast('Is browser mein image share nahi hoti. PNG download ho rahi hai.');rcDl()}catch(e){if(e&&e.name!=='AbortError')toast('Share nahi ho saki',1)}}
+
+/* ---- Customer statement (udhaar) ---- */
+function stRows(){const g=gps().find(x=>x.id===$('st_c').value);if(!g)return{g:null,rows:[]};const f=$('st_f').value,t=$('st_t').value,un=$('st_s').value=='unpaid';
+const rows=E().filter(e=>{const x=grpOf(e);return x&&x.id===g.id&&(!f||e.date>=f)&&(!t||e.date<=t)&&(!un||!isP(e))}).sort((p,q)=>(p.date+p.time).localeCompare(q.date+q.time));return{g,rows}}
+const stl=e=>isP(e)?'Paid':(e.rcv||0)>0?'Bal '+R(bal(e)):'Unpaid';
+function stR(n){const d=new Date(),t=D(d);let f;if(n==0)f=t.slice(0,8)+'01';else{const s=new Date(d);s.setDate(d.getDate()-(n-1));f=D(s)}$('st_f').value=f;$('st_t').value=t;rSt()}
+function rSt(){const c=$('st_c');if(!c)return;const g=gps(),cur=c.value;c.innerHTML=g.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if(g.some(x=>x.id===cur))c.value=cur;
+if(!$('st_f').value&&!$('st_t').value){const t=D();$('st_f').value=t.slice(0,8)+'01';$('st_t').value=t}
+const{g:gg,rows}=stRows();const tot=rows.reduce((s,e)=>s+e.total,0),pd=rows.reduce((s,e)=>s+recv(e),0);
+$('stk').innerHTML=gg?`<div class="row" style="gap:18px;margin-bottom:10px"><div><b>${rows.length}</b> <span class="mut">entries</span></div><div><b>${R(tot)}</b> <span class="mut">total</span></div><div style="color:var(--ok)"><b>${R(pd)}</b> <span class="mut">received</span></div><div style="color:var(--bad)"><b>${R(tot-pd)}</b> <span class="mut">pending</span></div></div>`:'';
+$('stt').innerHTML=!gg?empty('Settings mein pehle customer check add karein'):rows.length?`<table><thead><tr><th>#</th><th>Date</th><th>Time</th><th>Vehicle</th><th>Model</th><th>Services</th><th>Amount</th><th>Status</th></tr></thead><tbody>${rows.map((e,i)=>`<tr><td>${i+1}</td><td>${e.date}</td><td>${esc(tm(e.time))}</td><td>${e.v=='car'?'Car':'Bike'} <span class="plate">${esc(e.plate||'—')}</span></td><td>${esc(e.model||'—')}</td><td class="sv2">${e.items.map(i=>esc(sn(i[0]))+' '+R(i[1])).join(', ')}${e.note?'<div class="sm">'+esc(e.note)+'</div>':''}</td><td class="amt">${R(e.total)}</td><td>${stl(e)}</td></tr>`).join('')}</tbody></table>`:empty('Is range mein koi entry nahi')}
+function stCanvas(){const{g,rows}=stRows(),s=S(),W=980,PAD=28,F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif',img=new Image();img.src=LG;
+const cols=[['#',34,'c'],['Date',104,'l'],['Vehicle',138,'l'],['Model',112,'l'],['Services',0,'l'],['Amount',104,'r'],['Status',96,'l']],fixed=cols.reduce((q,c)=>q+c[1],0),IW=W-PAD*2;cols[4][1]=IW-fixed;
+const xs=[];let xx=PAD;cols.forEach(c=>{xs.push(xx);xx+=c[1]});
+const tot=rows.reduce((q,e)=>q+e.total,0),pd=rows.reduce((q,e)=>q+recv(e),0),f=$('st_f').value,t=$('st_t').value;
+return(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>{
+const lay=(ctx,draw)=>{let y=PAD;const T=(s2,x,yy,al,col,fo)=>{if(!draw)return;ctx.font=fo;ctx.fillStyle=col;ctx.textAlign=al;ctx.fillText(s2,x,yy)};
+const wrap=(s2,w,fo)=>{ctx.font=fo;const out=[];String(s2).split('\n').forEach(p=>{let l='';p.split(/\s+/).forEach(wd=>{const x=l?l+' '+wd:wd;if(l&&ctx.measureText(x).width>w){out.push(l);l=wd}else l=x});out.push(l)});return out};
+if(img.naturalWidth&&draw){ctx.save();ctx.beginPath();ctx.arc(PAD+34,y+34,34,0,7);ctx.clip();ctx.drawImage(img,PAD,y,68,68);ctx.restore()}
+T(s.name,PAD+86,y+26,'left','#111','700 24px '+F);T('Customer Statement',PAD+86,y+52,'left','#0d7377','600 16px '+F);T(s.phone+'  ·  '+s.addr,PAD+86,y+72,'left','#666','12px '+F);
+T('Generated: '+D(),W-PAD,y+26,'right','#666','13px '+F);y+=96;
+if(draw){ctx.fillStyle='#f1f5f9';ctx.fillRect(PAD,y,IW,58)}
+T('Customer',PAD+14,y+22,'left','#666','12px '+F);T(g?g.name+(g.phone?'  ·  '+g.phone:''):'',PAD+14,y+46,'left','#111','700 18px '+F);
+T('Period',W-PAD-14,y+22,'right','#666','12px '+F);T((f||'start')+'  to  '+(t||'today')+($('st_s').value=='unpaid'?'  (unpaid only)':''),W-PAD-14,y+46,'right','#111','600 15px '+F);y+=74;
+if(draw){ctx.fillStyle='#0f2744';ctx.fillRect(PAD,y,IW,32)}
+cols.forEach((c,i)=>T(c[0],c[2]=='r'?xs[i]+c[1]-8:c[2]=='c'?xs[i]+c[1]/2:xs[i]+8,y+21,c[2]=='r'?'right':c[2]=='c'?'center':'left','#fff','700 13px '+F));y+=32;
+rows.forEach((e,i)=>{const sv2=wrap(e.items.map(it=>sn(it[0])+' '+R(it[1])).join(', ')+(e.note?'\n('+e.note+')':''),cols[4][1]-16,'13px '+F),vh=wrap((e.v=='car'?'Car ':'Bike ')+(e.plate||''),cols[2][1]-12,'600 13px '+F),mo=wrap(e.model||'—',cols[3][1]-12,'13px '+F),dt=[e.date,tm(e.time)],n=Math.max(sv2.length,vh.length,mo.length,2),h=n*18+14;
+if(draw){ctx.fillStyle=i%2?'#f8fafc':'#fff';ctx.fillRect(PAD,y,IW,h);ctx.fillStyle='#e5e9ef';ctx.fillRect(PAD,y+h-1,IW,1)}
+T(String(i+1),xs[0]+cols[0][1]/2,y+20,'center','#555','13px '+F);dt.forEach((d,k)=>T(d,xs[1]+8,y+20+k*18,'left',k?'#666':'#111','13px '+F));
+vh.forEach((l,k)=>T(l,xs[2]+8,y+20+k*18,'left','#111','600 13px '+F));mo.forEach((l,k)=>T(l,xs[3]+8,y+20+k*18,'left','#111','13px '+F));sv2.forEach((l,k)=>T(l,xs[4]+8,y+20+k*18,'left',l.startsWith('(')?'#666':'#111','13px '+F));
+T(R(e.total),xs[5]+cols[5][1]-8,y+20,'right','#111','700 14px '+F);T(stl(e),xs[6]+8,y+20,'left',isP(e)?'#0a8f4e':'#c0392b','700 13px '+F);y+=h});
+if(!rows.length){T('Is range mein koi entry nahi',W/2,y+34,'center','#777','15px '+F);y+=60}
+y+=16;if(draw){ctx.fillStyle='#f1f5f9';ctx.fillRect(W-PAD-340,y,340,106)}
+[['Entries',String(rows.length),'#111'],['Total amount',R(tot),'#111'],['Received',R(pd),'#0a8f4e'],['Balance (Pending)',R(tot-pd),'#c0392b']].forEach((r,i)=>{const big=i==3;T(r[0],W-PAD-326,y+22+i*22+(big?3:0),'left','#444',(big?'700 ':'')+'14px '+F);T(r[1],W-PAD-14,y+22+i*22+(big?3:0),'right',r[2],'700 '+(big?'17':'14')+'px '+F)});y+=106;
+y+=18;T('Thank you!  ·  '+s.name,W/2,y+8,'center','#888','12px '+F);y+=14;return y+PAD-6};
+const m=document.createElement('canvas').getContext('2d'),H=Math.ceil(lay(m,false)),sc=H>6000?1:2,c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const ctx=c.getContext('2d');ctx.scale(sc,sc);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);lay(ctx,true);return c})}
+const stName=()=>{const g=gps().find(x=>x.id===$('st_c').value);return 'statement-'+((g&&g.name)||'customer').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+($('st_f').value||'start')+'-to-'+($('st_t').value||D())+'.png'};
+async function stOut(share){const{g,rows}=stRows();if(!g){toast('Pehle customer check add karein',1);return}if(!rows.length){toast('Is range mein koi entry nahi',1);return}
+try{const c=await stCanvas(),bl=await new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/png')),nm=stName();
+if(isNative()&&(Capacitor.Plugins||{}).Filesystem){await rcNative(bl,share,nm);return}
+if(share){const f=new File([bl],nm,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Customer statement'});return}toast('Is browser mein image share nahi hoti. PNG download ho rahi hai.')}
+const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Statement PNG download ho gayi')}catch(e){if(e&&e.name!=='AbortError')toast('PNG nahi ban saki',1)}}
+const stDl=()=>stOut(false),stShare=()=>stOut(true);
+
+/* ---- Records table as PNG ---- */
+function recCanvas(rowsAll){const s=S(),MAX=200,rows=rowsAll.slice(0,MAX),W=1360,PAD=28,F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif',img=new Image();img.src=LG;
+const cols=[['#',34,'c'],['Date',100,'l'],['Vehicle',140,'l'],['Model',120,'l'],['Customer',150,'l'],['Phone',120,'l'],['Services',0,'l'],['Amount',100,'r'],['Status',96,'l']],IW=W-PAD*2;cols[6][1]=IW-cols.reduce((q,c)=>q+c[1],0);
+const xs=[];let xx=PAD;cols.forEach(c=>{xs.push(xx);xx+=c[1]});
+const tot=rowsAll.reduce((q,e)=>q+e.total,0),pd=rowsAll.reduce((q,e)=>q+recv(e),0),f=$('rf').value,t=$('rt').value,tp=$('rv').value,st=$('rp').value,q=$('rq').value.trim();
+const sub='Period: '+(f||'start')+' to '+(t||'today')+'   ·   Type: '+(tp=='all'?'All':tp=='car'?'Cars':'Bikes')+'   ·   Status: '+(st=='all'?'All':st=='paid'?'Paid':'Unpaid')+(q?'   ·   Search: '+q:'');
+return(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>{
+const lay=(ctx,draw)=>{let y=PAD;const T=(s2,x,yy,al,col,fo)=>{if(!draw)return;ctx.font=fo;ctx.fillStyle=col;ctx.textAlign=al;ctx.fillText(s2,x,yy)};
+const wrap=(s2,w,fo)=>{ctx.font=fo;const out=[];String(s2).split('\n').forEach(p=>{let l='';p.split(/\s+/).forEach(wd=>{const x=l?l+' '+wd:wd;if(l&&ctx.measureText(x).width>w){out.push(l);l=wd}else l=x});out.push(l)});return out};
+if(img.naturalWidth&&draw){ctx.save();ctx.beginPath();ctx.arc(PAD+34,y+34,34,0,7);ctx.clip();ctx.drawImage(img,PAD,y,68,68);ctx.restore()}
+T(s.name,PAD+86,y+26,'left','#111','700 24px '+F);T('Records Report',PAD+86,y+52,'left','#0d7377','600 16px '+F);T(s.phone+'  ·  '+s.addr,PAD+86,y+72,'left','#666','12px '+F);T('Generated: '+D(),W-PAD,y+26,'right','#666','13px '+F);y+=94;
+if(draw){ctx.fillStyle='#f1f5f9';ctx.fillRect(PAD,y,IW,34)}T(sub,PAD+14,y+22,'left','#333','600 13px '+F);y+=48;
+if(draw){ctx.fillStyle='#0f2744';ctx.fillRect(PAD,y,IW,32)}
+cols.forEach((c,i)=>T(c[0],c[2]=='r'?xs[i]+c[1]-8:c[2]=='c'?xs[i]+c[1]/2:xs[i]+8,y+21,c[2]=='r'?'right':c[2]=='c'?'center':'left','#fff','700 13px '+F));y+=32;
+rows.forEach((e,i)=>{const cell=[null,null,wrap((e.v=='car'?'Car ':'Bike ')+(e.plate||''),cols[2][1]-12,'600 13px '+F),wrap(e.model||'—',cols[3][1]-12,'13px '+F),wrap(e.cust||'—',cols[4][1]-12,'13px '+F),wrap(e.phone||'—',cols[5][1]-12,'13px '+F),wrap(e.items.map(it=>sn(it[0])+' '+R(it[1])).join(', ')+(e.note?'\n('+e.note+')':''),cols[6][1]-16,'13px '+F)],n=Math.max(2,...cell.slice(2).map(c=>c.length)),h=n*18+14;
+if(draw){ctx.fillStyle=i%2?'#f8fafc':'#fff';ctx.fillRect(PAD,y,IW,h);ctx.fillStyle='#e5e9ef';ctx.fillRect(PAD,y+h-1,IW,1)}
+T(String(i+1),xs[0]+cols[0][1]/2,y+20,'center','#555','13px '+F);[e.date,tm(e.time)].forEach((d,k)=>T(d,xs[1]+8,y+20+k*18,'left',k?'#666':'#111','13px '+F));
+for(let c=2;c<=6;c++)cell[c].forEach((l,k)=>T(l,xs[c]+8,y+20+k*18,'left',c==6&&l.startsWith('(')?'#666':'#111',(c==2?'600 ':'')+'13px '+F));
+T(R(e.total),xs[7]+cols[7][1]-8,y+20,'right','#111','700 14px '+F);T(stl(e),xs[8]+8,y+20,'left',isP(e)?'#0a8f4e':'#c0392b','700 13px '+F);y+=h});
+if(!rows.length){T('Koi record nahi mila',W/2,y+34,'center','#777','15px '+F);y+=60}
+if(rowsAll.length>MAX){T('Sirf pehli '+MAX+' entries dikhayi gayi ('+rowsAll.length+' mein se). Totals sab entries ke hain. Date range chhoti karein.',PAD,y+24,'left','#c0392b','600 13px '+F);y+=36}
+y+=16;if(draw){ctx.fillStyle='#f1f5f9';ctx.fillRect(W-PAD-340,y,340,106)}
+[['Entries',String(rowsAll.length),'#111'],['Total amount',R(tot),'#111'],['Received',R(pd),'#0a8f4e'],['Balance (Pending)',R(tot-pd),'#c0392b']].forEach((r,i)=>{const big=i==3;T(r[0],W-PAD-326,y+22+i*22+(big?3:0),'left','#444',(big?'700 ':'')+'14px '+F);T(r[1],W-PAD-14,y+22+i*22+(big?3:0),'right',r[2],'700 '+(big?'17':'14')+'px '+F)});y+=106;
+y+=18;T('Thank you!  ·  '+s.name,W/2,y+8,'center','#888','12px '+F);y+=14;return y+PAD-6};
+const m=document.createElement('canvas').getContext('2d'),H=Math.ceil(lay(m,false)),sc=H>6000?1:2,c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const ctx=c.getContext('2d');ctx.scale(sc,sc);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);lay(ctx,true);return c})}
+async function recPng(){const rows=fil();if(!rows.length){toast('Export ke liye koi record nahi',1);return}
+try{const c=await recCanvas(rows),bl=await new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/png')),nm='records-'+D()+'.png';
+if(isNative()&&(Capacitor.Plugins||{}).Filesystem){await rcNative(bl,false,nm);return}
+const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Records PNG download ho gayi')}catch(e){toast('PNG nahi ban saki',1)}}
 function rsel(p){$('rc').classList.toggle('paid',!!p);RC.t=RC.t.replace(/^✅ PAID\n/,'');if(p)RC.t='✅ PAID\n'+RC.t;document.querySelectorAll('#rsel button').forEach(x=>x.classList.toggle('on',x.dataset.r==String(p?1:0)))}
-function wa(){const p=(RC.p||'').replace(/\D/g,'');let n='';if(p)n=p.startsWith('0')?'92'+p.slice(1):p;window.open('https://wa.me/'+n+'?text='+encodeURIComponent(RC.t),'_blank')}
+function wa(){const native=isNative()&&(Capacitor.Plugins||{}).Filesystem,can=!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}));
+if(native||can){rcShare();return}
+const p=(RC.p||'').replace(/\D/g,'');let n='';if(p)n=p.startsWith('0')?'92'+p.slice(1):p;
+const w=window.open('https://wa.me/'+n,'_blank');rcDl();toast('Receipt PNG download ho gayi. WhatsApp chat mein attach karke bhejein.')}
 function rSbm(){$('sbl').innerHTML=bms().map((m,i)=>`<span class="chip">${esc(m)} <b onclick="delBm(${i})" style="color:var(--bad);cursor:pointer" title="Hatayein">✕</b></span>`).join('')}
 function saveBm(l){const s=ld('cw_s2',{});s.bm=l;sv('cw_s2',s);rSbm();rBm()}
 function addBm(){const v=($('sbn').value||'').trim().replace(/\s+/g,' ');if(!v)return;const l=bms().slice();if(l.some(x=>x.toLowerCase()==v.toLowerCase())){toast('Ye model pehle se hai',1);return}l.push(v);saveBm(l);$('sbn').value='';toast('Model add ho gaya')}
 function delBm(i){const l=bms().slice();if(l.length<=1){toast('Kam az kam ek model rakhein',1);return}ask('Ye model list se hata dein? Purani entries rahengi.',()=>{l.splice(i,1);saveBm(l);toast('Model hata diya')})}
-function rSet(){const s=S();rScm();GPT=gps().map(x=>({...x}));rGset();rSbm();rSxs();$('sn').value=s.name;$('sp').value=s.phone;$('sa').value=s.addr;
+function rSet(){const s=S();rGs();rScm();GPT=gps().map(x=>({...x}));rGset();rSbm();rSxs();$('sn').value=s.name;$('sp').value=s.phone;$('sa').value=s.addr;
 $('pr').innerHTML=K.map(k=>`<div class="pr"><span>${SV[k]}</span><input id="pc-${k}" value="${s.p[k].car.join(', ')}"><input id="pb-${k}" value="${s.p[k].bike.join(', ')}"></div>`).join('')}
 function saveS(){const p={};const pa=v=>{const a=v.split(/[,\s]+/).filter(Boolean).map(Number).filter(n=>n>=0&&!isNaN(n));return[...new Set(a)].sort((x,y)=>x-y)};K.forEach(k=>p[k]={car:pa($('pc-'+k).value),bike:pa($('pb-'+k).value)});sv('cw_s2',{name:$('sn').value,phone:$('sp').value,addr:$('sa').value,p,bm:bms(),cm:cms(),xs:xsl(),gp:GPT.filter(x=>(x.name||'').trim()).map(x=>({id:x.id,name:x.name.trim(),phone:(x.phone||'').trim()}))});GPT=gps().map(x=>({...x}));rGset();rGw();gSync();rSl();toast('Settings save ho gayi');$('sv').innerHTML=ic('check')+' Saved';setTimeout(()=>$('sv').innerHTML=ic('check')+' Save settings',1800)}
 function lbNote(){const m=$('lm');if(m){m.style.display='none';m.innerHTML=''}}
