@@ -291,6 +291,7 @@ function saveLocal(k){try{if(LOCAL){if(k)localStorage.setItem(k,JSON.stringify(C
 function savePQ(){try{localStorage.setItem('cw_q_'+UID,JSON.stringify(PQ))}catch(e){}}
 function qp(o){if(LOCAL)return;PQ=PQ.filter(x=>!(x.kind==o.kind&&x.id==o.id));PQ.push(o);savePQ();status();flush().then(status)}
 function sv(k,v){
+try{suStamp(k,v)}catch(e){}
 if(k==='cw_emp')v.forEach((x,i)=>{if(!x.id)x.id='m'+Date.now()+i});
 CACHE[k]=v;
 if(SINGLE.has(k)){const j=JSON.stringify(v);if(SNAP[k]!==j){SNAP[k]=j;qp({op:'up',kind:k,id:k,data:v})}}
@@ -415,7 +416,40 @@ const am=Math.min(ex,bl),rest=bl-am,hasPay=!!(o&&o.pay);
 $('rcvb').innerHTML=!t?'':ex>bl?'<span style="color:var(--bad)">Amount total se zyada hai. Sirf '+R(bl)+' lagega.</span>':(pr?'Pehle mil chuke: '+R(pr)+'. ':'')+(am>0?(rest>0?'Balance baqi: <b style="color:var(--bad)">'+R(rest)+'</b>':'<b style="color:var(--ok)">Poori payment</b>'):(bl>0?'Abhi kuch nahi diya to <b>unpaid</b> save hogi. Baqaya: '+R(bl):''));
 $('rcvm').style.display=am>0&&!hasPay?'grid':'none';if(am>0&&!hasPay&&!P)rpm('cash');if(!(am>0))P=hasPay?P:''}
 /*GS*/
-/* ---- Google Sheet sync (one-way: app -> Sheet) ---- */
+
+/* ---- do-tarfa sync: har record par 'u' (last change time), tombstones, pull/merge ---- */
+const SUK='cw_su',SKEYS=['cw_e','cw_c','cw_x','cw_emp','cw_s2'];
+let SUC=null;
+const suGet=()=>{if(!SUC){try{SUC=JSON.parse(localStorage.getItem(SUK)||'{}')}catch(e){SUC={}}SUC.uh=SUC.uh||{};SUC.pu=SUC.pu||{};SUC.ts=SUC.ts||[];SUC.ps=SUC.ps||0}return SUC};
+const suPut=()=>{try{localStorage.setItem(SUK,JSON.stringify(SUC))}catch(e){}};
+const hNoU=r=>{const u=r.u;delete r.u;const h=hsh(JSON.stringify(r));if(u!==undefined)r.u=u;return h};
+function legU(r){let m=0;const p=s=>{const t=Date.parse(String(s).replace(' ','T'));if(t>m)m=t};if(r.date)p(r.date+'T'+(r.time||'00:00')+':00');if(r.paidAt)p(r.paidAt);(r.ph||[]).forEach(x=>{if(x.d)p(x.d+'T'+(x.t||'00:00')+':00')});return Math.min(m||Date.now(),Date.now())}
+function suStamp(k,v){if(SKEYS.indexOf(k)<0||!v)return;const su=suGet(),uh=su.uh[k]||(su.uh[k]={}),now=Date.now();
+if(k==='cw_s2'){const h=hNoU(v),o=uh.s;if(!o){if(!v.u)v.u=Object.keys(v).length?now:0}else if(o[0]!==h)v.u=now;else if(!v.u)v.u=o[1];uh.s=[h,v.u||0];suPut();return}
+const seen={};v.forEach(r=>{if(!r||r.id==null)return;const id=String(r.id);seen[id]=1;const h=hNoU(r),o=uh[id];
+if(!o){if(!r.u)r.u=legU(r)}else if(o[0]!==h)r.u=now;else if(!r.u)r.u=o[1];uh[id]=[h,r.u]});
+for(const id in uh)if(!seen[id]){su.ts.push({k,id,u:now});delete uh[id]}suPut()}
+function gsInitStamp(){SKEYS.forEach(k=>{const v=ld(k,k==='cw_s2'?{}:[]);sv(k,v)})}
+function gsRecs(){const su=suGet(),out=[],pu=k=>su.pu[k]||(su.pu[k]={});
+SKEYS.forEach(k=>{const v=ld(k,k==='cw_s2'?{}:[]);if(k==='cw_s2'){if(v.u&&pu(k).s!==v.u)out.push({t:k,id:'s',u:v.u,json:JSON.stringify(v)});return}
+v.forEach(r=>{if(r&&r.id!=null&&r.u&&pu(k)[String(r.id)]!==r.u)out.push({t:k,id:String(r.id),u:r.u,json:JSON.stringify(r)})})});
+su.ts.forEach(t=>out.push({t:t.k,id:t.id,u:t.u,del:1}));return out}
+async function gsSyncRecs(c){const recs=gsRecs();const su=suGet();for(let i=0;i<recs.length;i+=60){const b=recs.slice(i,i+60);await gsPost(c,{op:'spush',recs:b});
+b.forEach(r=>{if(r.del){su.ts=su.ts.filter(t=>!(t.k===r.t&&t.id===r.id&&t.u<=r.u))}else(su.pu[r.t]||(su.pu[r.t]={}))[r.id]=r.u});suPut()}}
+async function gsPull(c){const su=suGet();const j=await gsPost(c,{op:'pull',since:Math.max(0,(su.ps||0)-1)});let any=false,mx=su.ps||0;const by={};
+(j.recs||[]).forEach(r=>{if(SKEYS.indexOf(r.t)>=0)(by[r.t]=by[r.t]||[]).push(r);if(r.u>mx)mx=r.u});
+for(const k in by){const uh=su.uh[k]||(su.uh[k]={}),pu=su.pu[k]||(su.pu[k]={});let ch=false;
+if(k==='cw_s2'){const cur=ld(k,{}),r=by[k][0];if(r&&!r.del&&r.u>(cur.u||0)){const o=JSON.parse(r.json);uh.s=[hNoU(o),o.u||r.u];pu.s=r.u;sv(k,o);any=true}continue}
+let L=ld(k,[]).slice();const ix={};L.forEach((x,i)=>ix[String(x.id)]=i);
+by[k].forEach(r=>{const i=ix[r.id],lt=su.ts.find(t=>t.k===k&&t.id===r.id),lu=i!==undefined?(L[i].u||0):(lt?lt.u:0);if(r.u<=lu)return;
+if(lt&&lt.u<r.u)su.ts=su.ts.filter(t=>t!==lt);
+if(r.del){if(i!==undefined){L[i]=null;delete uh[r.id];ch=true}pu[r.id]=r.u;return}
+const o=JSON.parse(r.json);o.u=r.u;uh[r.id]=[hNoU(o),r.u];pu[r.id]=r.u;if(i!==undefined)L[i]=o;else{ix[r.id]=L.length;L.push(o)}ch=true});
+if(ch){L=L.filter(Boolean);sv(k,L);any=true}}
+su.ps=mx;suPut();if(any)gsRefresh()}
+function gsRefresh(){const p=document.querySelector('.pg.on'),id=p?p.id.slice(2):'';if(id&&id!=='new'&&id!=='set'&&typeof go==='function')try{go(id)}catch(e){}}
+
+/* ---- Google Sheet sync ---- */
 const GSK='cw_gs',GSH='cw_gh';
 const gsGet=()=>{try{return JSON.parse(localStorage.getItem(GSK)||'{}')}catch(e){return{}}};
 const gsPut=c=>{try{localStorage.setItem(GSK,JSON.stringify(c))}catch(e){}};
@@ -434,20 +468,20 @@ let GSB=0,GST=null;
 function gsKick(ms){const c=gsGet();if(!c.url||!c.on)return;clearTimeout(GST);GST=setTimeout(()=>gsRun(),ms||2000)}
 async function gsPost(c,msg){const r=await fetch(c.url,{method:'POST',body:JSON.stringify({token:c.secret,...msg})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Sheet ne jawab nahi diya');return j}
 async function gsRun(){if(GSB)return;const c=gsGet();if(!c.url||!c.on)return;if(navigator.onLine===false){gsUI();return}
-GSB=1;gsUI();try{const{T,d,sn}=gsDiff();for(const t in d){const cur=sn[t]||(sn[t]={});
+GSB=1;gsUI();try{await gsPull(c);const{T,d,sn}=gsDiff();for(const t in d){const cur=sn[t]||(sn[t]={});
 for(let i=0;i<d[t].up.length;i+=120){const ids=d[t].up.slice(i,i+120);await gsPost(c,{op:'upsert',table:t,rows:ids.map(id=>T[t][id])});ids.forEach(id=>cur[id]=hsh(JSON.stringify(T[t][id])));gsSnapPut(sn)}
 for(let i=0;i<d[t].dl.length;i+=200){const ids=d[t].dl.slice(i,i+200);await gsPost(c,{op:'delete',table:t,ids});ids.forEach(id=>delete cur[id]);gsSnapPut(sn)}}
-const c2=gsGet();c2.last=Date.now();c2.err='';gsPut(c2)}catch(e){const c2=gsGet();c2.err=String(e.message||e);gsPut(c2);setTimeout(()=>gsKick(),60000)}finally{GSB=0;gsUI()}}
+await gsSyncRecs(c);const c2=gsGet();c2.last=Date.now();c2.err='';gsPut(c2)}catch(e){const c2=gsGet();c2.err=String(e.message||e);gsPut(c2);setTimeout(()=>gsKick(),60000)}finally{GSB=0;gsUI()}}
 function gsUI(){const el=$('gsst');if(!el)return;const c=gsGet();if(!c.url){el.innerHTML='<span class="mut">Abhi connect nahi hai.</span>';return}
 let n=0;try{n=gsDiff().n}catch(e){}
 el.innerHTML=(c.on?'<b style="color:var(--ok)">Connected</b>':'<b>Band hai</b>')+(GSB?' · bhej raha hai...':'')+(c.last?' · Last sync: '+new Date(c.last).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+(n?' · Baqi bhejna: '+n:(c.last?' · Sab sheet mein hai':''))+(c.err?'<div style="color:var(--bad);margin-top:6px">Error: '+esc(c.err)+'</div>':'')}
 function rGs(){const c=gsGet();$('gsu').value=c.url||'';$('gss').value=c.secret||'';gsUI()}
 async function gsSave(){const url=$('gsu').value.trim(),secret=$('gss').value.trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){toast('Link galat lagta hai. Apps Script ka Web app link paste karein.',1);return}if(!secret){toast('Secret likhein',1);return}
 const c={url,secret,on:true,last:0,err:''};gsPut(c);$('gsst').textContent='Test ho raha hai...';
-try{const j=await gsPost(c,{op:'ping'});toast('Connect ho gaya: '+(j.name||'Sheet'));gsSnapPut({});gsRun()}catch(e){c.on=false;c.err='Connect nahi hua: '+String(e.message||e);gsPut(c);gsUI();toast('Connect nahi hua',1)}}
+try{const j=await gsPost(c,{op:'ping'});toast('Connect ho gaya: '+(j.name||'Sheet'));gsSnapPut({});SUC=null;gsInitStamp();gsRun()}catch(e){c.on=false;c.err='Connect nahi hua: '+String(e.message||e);gsPut(c);gsUI();toast('Connect nahi hua',1)}}
 function gsAll(){const c=gsGet();if(!c.url){toast('Pehle link save karein',1);return}gsSnapPut({});gsRun();toast('Poora data dobara bheja ja raha hai')}
 function gsOff(){ask('Sheet sync band karein? Sheet mein pehle se gaya data wahin rahe ga.',()=>{gsPut({});gsSnapPut({});rGs();toast('Sync band')})}
-setInterval(()=>gsKick(500),90000);addEventListener('online',()=>gsKick(800));
+setInterval(()=>{if(!document.hidden)gsKick(300)},40000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsKick(500)});setTimeout(()=>{const c=gsGet();if(c.on){try{gsInitStamp()}catch(e){}gsKick(800)}},1500);addEventListener('online',()=>gsKick(800));
 function rXt(){xVis();const l=xsl(),s=$('xsel');if(s){const c=s.value;s.innerHTML='<option value="">Service chunein…</option>'+l.map(x=>`<option>${esc(x)}</option>`).join('');s.value=l.includes(c)?c:''}
 $('xl').innerHTML=XT.map((x,i)=>`<span class="chip">${esc(x[0])} · ${R(x[1])} <b onclick="delXt(${i})" style="color:var(--bad);cursor:pointer;margin-left:4px" title="Hatayein">✕</b></span>`).join('')}
 function addXt(){const n=$('xsel').value,p=parseFloat($('xpr').value);if(!n){toast('Extra service chunein',1);return}if(!(p>0)){toast('Price likhein',1);return}XT.push([n,Math.round(p)]);$('xsel').value='';$('xpr').value='';$('er').textContent='';rXt();rSl()}
@@ -726,8 +760,8 @@ else o=['Date,Time,Type,Plate,Model,Customer,Phone,Services,Amount,Payment'].con
 if(nativeSave(o,t)){go('set');return}
 try{const bl=new Blob(['﻿'+o],{type:t=='json'?'application/json':'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='carwash-'+D()+'.'+t;document.body.appendChild(a);a.click();a.remove()}catch(e){}
 if(t=='json'){try{localStorage.setItem('cw_lb',String(Date.now()))}catch(e){}lbNote()}go('set');$('xo').style.display='block';$('xt').value=o;$('xt').focus();$('xt').select()}
-function resetAll(){ask(LOCAL?'Is device ka sara data delete ho jayega. Pakka?':'Sara data server se bhi delete ho jayega. Pakka?',async()=>{
-if(LOCAL){KINDS.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();return}
+function resetAll(){ask(LOCAL?'Is device ka sara data delete ho jayega'+(gsGet().on?' (Google Sheet mein jo data hai wo wapas aa jaye ga, Sheet se delete nahi hota)':'')+'. Pakka?':'Sara data server se bhi delete ho jayega. Pakka?',async()=>{
+if(LOCAL){KINDS.concat(['cw_su','cw_gh']).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();return}
 PQ=[];savePQ();try{const r=await SB.from('records').delete().eq('owner',UID);if(r.error)throw r.error}catch(e){toast('Delete nahi ho saka. Internet check karein.',1);return}CACHE={};KINDS.forEach(k=>snap(k,undefined));saveLocal();location.reload()})}
 function logout(){ask(PQ.length?PQ.length+' entries abhi sync nahi hui. Phir bhi logout karein?':'Logout karein?',async()=>{if(!PQ.length)try{localStorage.removeItem('cw_cache_'+UID)}catch(e){}try{await SB.auth.signOut()}catch(e){}location.reload()})}
 function impF(f){if(!f)return;const r=new FileReader();r.onload=()=>{$('imt').value=r.result};r.readAsText(f)}
