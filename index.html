@@ -43,6 +43,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--bd);
 input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg);background:var(--card)}
 input[type=file]{padding:8px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.vrec{background:#dc2626!important;animation:vp 1.2s infinite}@keyframes vp{50%{opacity:.7}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 20px;font:700 14px inherit;font-family:inherit;cursor:pointer;background:var(--acc);color:var(--onacc);box-shadow:0 1px 2px rgba(11,94,168,.25);transition:.15s;white-space:nowrap}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:active{transform:none}.btn:disabled{opacity:.5;cursor:default;transform:none}
 .b2{background:var(--accbg);color:var(--acc);box-shadow:none;padding:8px 13px;font-size:13px;border-radius:10px}
@@ -146,7 +147,8 @@ body.local .lo{display:none!important}
 <div class="ph"><div><h1 id="nh">New entry</h1></div></div><div id="eb" class="c" style="display:none;background:var(--okbg);border-color:transparent;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"></div>
 <div class="cols"><div>
 <div class="c"><div class="ct">Vehicle</div><div class="row"><button class="opt on" id="vc" onclick="vt('car')"><i data-i="car"></i> Car</button><button class="opt" id="vb" onclick="vt('bike')"><i data-i="bike"></i> Bike</button></div></div>
-<div class="c"><div class="ct">Number plate scan</div><div class="row"><button class="btn" onclick="$('sc').click()"><i data-i="camera"></i> Scan number plate</button><input type="file" id="sc" accept="image/*" capture="environment" hidden onchange="scan(this.files[0]);this.value=''"><span id="ss" class="sm"></span></div></div>
+<div class="c" id="vcard"><div class="ct">Awaz se entry</div><div class="row" style="align-items:center"><button class="btn" id="vb2" onclick="vcToggle()"><i data-i="mic"></i> Awaz se entry</button><select id="vl" style="max-width:150px"><option value="en-US">English</option><option value="ur-PK">اردو (Urdu)</option></select></div><div id="vs" class="sm" style="white-space:pre-line;margin-top:8px">Bolein: "Honda City BWP 0839 full wash 1000, name Ali, phone 0300 1234567"</div></div>
+<div class="c"><div class="ct">Number plate scan</div><div class="row"><button class="btn" onclick="scanBtn()"><i data-i="camera"></i> Scan number plate</button><input type="file" id="sc" accept="image/*" capture="environment" hidden onchange="scan(this.files[0]);this.value=''"><span id="ss" class="sm"></span></div></div>
 <div class="c" id="bcard" style="display:none"><div class="ct">Bike model</div><div class="chips" id="bm"></div></div>
 <div class="c" id="dcard"><div class="ct">Details</div><div id="pnd" style="display:none"></div><div class="g2">
 <div><label>Plate number *</label><input id="pl" placeholder="BWP-0839 13" autocapitalize="characters" autocomplete="off" oninput="fm(this,fPl);plHint()"><label class="chk"><input type="checkbox" id="af" onchange="applied(this.checked)"> Applied for (no plate number yet)</label></div><div><label>Model (optional)</label><div class="chips" id="cmw" style="margin:0 0 8px;padding:0;border:0"></div><input id="md" placeholder="Suzuki Cultus" oninput="fm(this,fN);rCm()"></div><div><label>Customer name (optional)</label><input id="cu" oninput="fm(this,fN);gSync()"><div id="gw"></div></div><div><label>Customer phone (optional)</label><input id="ph" type="tel" inputmode="tel" placeholder="0300-1234567" oninput="fm(this,fPh)"></div>
@@ -261,6 +263,7 @@ cl:'<path d="m15 18-6-6 6-6"/>',cr:'<path d="m9 18 6-6-6-6"/>',
 trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 6v2M12 16v2"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',
+mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
 camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
 more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
 download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
@@ -344,7 +347,7 @@ const fN=v=>v.replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
 const fPh=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length>4?d.slice(0,4)+'-'+d.slice(4):d};
 function fm(el,f){const p=el.selectionStart,o=el.value,n=f(o);if(n!==o){el.value=n;const q=Math.max(0,(p==null?n.length:p)+n.length-o.length);try{el.setSelectionRange(q,q)}catch(e){}}}
 const ss=t=>$('ss').textContent=t;
-async function scan(f){if(!f)return;ss('⏳ Photo parh raha hoon…');try{const sm=window.claude&&claude.use?await claude.use('sample'):null;if(!sm){ss('Scan yahan available nahi. Number khud likhein.');return}
+async function scan(f){if(!f)return;ss('⏳ Photo parh raha hoon…');try{const sm=window.claude&&claude.use?await claude.use('sample'):null;if(!sm){ss('Plate scan sirf Android app mein chalta hai. Number khud likhein.');return}
 const lim=sm.limits?await sm.limits():{images:true};if(!lim.images){ss('Photo scan available nahi. Number khud likhein.');return}
 const b=await shrink(f);const r=await sm('Yeh gaari ya bike ki photo hai. Number plate parho aur sirf ek JSON object do, koi aur text nahi: {"plate":"...","model":"..."}. plate: plate par jo likha hai bilkul waisa (jaise BWP 0839 13), na mile to "". model: sirf tab jab photo mein model ya company ka naam likha ho ya gaari saaf pehchani jaye (jaise Suzuki Cultus), warna "".',{images:[b],modelTier:'quick',cache:false});
 const m=(r.text||'').match(/\{[\s\S]*\}/);const j=m?JSON.parse(m[0]):{};if(j.plate){$('af').checked=false;applied(false);$('pl').value=fPl(String(j.plate))}if(j.model)$('md').value=fN(String(j.model));plHint();
@@ -417,6 +420,88 @@ $('rcvb').innerHTML=!t?'':ex>bl?'<span style="color:var(--bad)">Amount total se 
 $('rcvm').style.display=am>0&&!hasPay?'grid':'none';if(am>0&&!hasPay&&!P)rpm('cash');if(!(am>0))P=hasPay?P:''}
 /*GS*/
 
+
+/* ---- Native plate scan (ML Kit) + voice entry ---- */
+const NP=()=>isNative()?(Capacitor.Plugins||{}):{};
+const PLSTOP=new Set(['wash','full','half','rs','rupees','price','total','paid','cash','diesel','polish','interior','exterior','number','phone','mobile','model','name','amount','received','dry','with','without','note','bike','car','owner','customer','the','and','for','plus','extra','rate','advance','general','service','compound','cleaning','applied']);
+function plateFrom(t){const txt=String(t||'').toUpperCase().replace(/[^A-Z0-9\s\-\n]/g,' ');const toL={0:'O',1:'I',5:'S',8:'B',2:'Z',6:'G',4:'A'},toD={O:'0',Q:'0',D:'0',I:'1',L:'1',S:'5',B:'8',Z:'2',G:'6',A:'4'};let best=null;
+txt.split('\n').concat([txt.replace(/\n/g,' ')]).forEach(line=>{const re=/([A-Z0-9]{2,4})[\s\-]*([A-Z0-9]{3,4})(?:[\s\-]*([0-9OI]{2}))?(?![A-Z0-9])/g;let m;while((m=re.exec(line))){
+const L0=m[1],D0=m[2];const L=L0.replace(/[0-9]/g,c=>toL[c]||c),D=D0.replace(/[A-Z]/g,c=>toD[c]||c);if(!/^[A-Z]{2,4}$/.test(L)||!/^[0-9]{3,4}$/.test(D))continue;if(PLSTOP.has(L.toLowerCase())||['PAKISTAN','ISLAMIC','REPUBLIC'].some(w=>w.indexOf(L)==0&&L.length>=4))continue;
+let y=(m[3]||'').replace(/O/g,'0').replace(/I/g,'1');let sc=(L.length==3?3:1)+(D.length==4?3:1)+(y?1:0)+(L===L0?2:0)+(D===D0?2:0);if(!best||sc>best.sc)best={sc,v:L+'-'+D+(y?' '+y:'')}}});return best?best.v:''}
+async function nativeScan(){const P=NP(),Cm=P.Camera,Ml=P.CapacitorPluginMlKitTextRecognition;if(!Cm||!Ml){ss('Is app mein scan plugin nahi hai. Nayi APK banayen ya number khud likhein.');return}
+try{ss('📷 Camera khul raha hai…');const ph=await Cm.getPhoto({quality:85,resultType:'base64',source:'CAMERA',correctOrientation:true,width:1600});if(!ph||!ph.base64String){ss('Photo nahi mili.');return}
+ss('⏳ Number parh raha hoon…');const r=await Ml.detectText({base64Image:ph.base64String,rotation:0});const pl=plateFrom(r&&r.text);
+if(pl){$('af').checked=false;applied(false);$('pl').value=fPl(pl.replace('-',' '));plHint();ss('✅ '+$('pl').value+' mila. Ek baar check kar lein.')}
+else{const seen=String((r&&r.text)||'').split('\n').filter(Boolean).slice(0,3).join(' | ');ss(seen?'Plate nahi mili. Dikha: '+seen.slice(0,80)+'. Number khud likhein.':'Plate nahi mili. Number khud likhein.')}}
+catch(e){const m=String((e&&e.message)||e||'');ss(/cancel|dismiss/i.test(m)?'Scan cancel hua.':'Scan nahi ho saka'+(m?' ('+m.slice(0,70)+')':'')+'. Pehli dafa internet on rakhein, phir dobara koshish karein.')}}
+function scanBtn(){if(isNative()&&NP().Camera&&NP().CapacitorPluginMlKitTextRecognition)nativeScan();else $('sc').click()}
+
+const URN=[[/ہونڈا/g,' honda '],[/ٹویوٹا/g,' toyota '],[/سوزوکی/g,' suzuki '],[/ہیونڈائی|ہنڈائی/g,' hyundai '],[/نسان|نیسان/g,' nissan '],[/ڈائیہاٹسو|ڈائہاٹسو/g,' daihatsu '],[/چانگان/g,' changan '],[/ایم جی/g,' mg '],[/کیا/g,' kia '],[/کرولا/g,' corolla '],[/سٹی/g,' city '],[/سوک|سیوک/g,' civic '],[/کلٹس/g,' cultus '],[/مہران/g,' mehran '],[/آلٹو/g,' alto '],
+[/بغیر\s*ڈیزل/g,' without diesel '],[/ڈیزل\s*کے\s*ساتھ/g,' with diesel '],[/فل\s*واش/g,' full wash '],[/ہاف\s*واش/g,' half wash '],[/ڈیزل/g,' diesel '],[/انٹیریئر|اندرونی/g,' interior '],[/ایکسٹیریئر|بیرونی/g,' exterior '],[/پالش/g,' polish '],[/اونر/g,' owner '],[/کسٹمر/g,' customer '],
+[/اپلائیڈ\s*فار/g,' applied for '],[/موٹر\s*سائیکل|بائیک/g,' bike '],[/نام/g,' name '],[/فون|موبائل/g,' phone '],[/نوٹ/g,' note '],[/وصول|ایڈوانس|جمع/g,' received '],[/ہزار/g,' thousand '],[/سو\b/g,' hundred ']];
+const NW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ek:1,do:2,teen:3,char:4,panch:5,chhe:6,saat:7,aath:8,nau:9,'صفر':0,'زیرو':0,'ایک':1,'دو':2,'تین':3,'چار':4,'پانچ':5,'چھ':6,'سات':7,'آٹھ':8,'نو':9};
+const VSTOP=new Set(['wash','full','half','diesel','with','without','polish','interior','exterior','owner','customer','name','phone','number','note','received','advance','rs','rupees','bike','car','model','applied','for','dry','cleaning','general','service','compound','the','a','is','and','of','plate','rate','price','at','my']);
+function vcNorm(raw){let s=String(raw||'');URN.forEach(([r,t])=>{s=s.replace(r,t)});s=s.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).toLowerCase().replace(/[,;!?]/g,' ').replace(/\.(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+let tk=s.split(' '),o=[];for(let i=0;i<tk.length;i++){const w=tk[i];if((w=='double'||w=='triple')&&tk[i+1]!=null){const d=NW[tk[i+1]]!=null?String(NW[tk[i+1]]):(/^\d$/.test(tk[i+1])?tk[i+1]:null);if(d!=null){o.push(d.repeat(w=='double'?2:3));i++;continue}}
+o.push(NW[w]!=null?String(NW[w]):w)}
+tk=o;o=[];for(let i=0;i<tk.length;i++){if(/^[a-z]$/.test(tk[i])){let j=i;while(j<tk.length&&/^[a-z]$/.test(tk[j]))j++;if(j-i>=2){o.push(tk.slice(i,j).join(''));i=j-1;continue}}o.push(tk[i])}
+s=o.join(' ').replace(/(\d+)\s+thousand/g,(m,n)=>String(n*1000)).replace(/(\d+)\s+(?:hundred|sau)/g,(m,n)=>String(n*100));return s}
+function parseVoice(raw){const s=vcNorm(raw),R0={v:'',plate:'',applied:false,model:'',cust:'',phone:'',grp:'',svc:[],xs:[],note:'',rcv:0,warn:[],bm:''};let tk=s.split(' ').filter(Boolean);
+const nt=s.match(/(?:^|\s)notes?\s+(.+)$/);if(nt){R0.note=nt[1].trim().replace(/^./,c=>c.toUpperCase());tk=s.slice(0,nt.index).split(' ').filter(Boolean)}
+const dg=w=>/^[\d\-]+$/.test(w)&&/\d/.test(w);
+for(let i=0;i<tk.length;i++){if(!dg(tk[i]))continue;let j=i,g='';while(j<tk.length&&dg(tk[j])){g+=tk[j].replace(/-/g,'');j++}const m=g.match(/^(?:92|0)?(3\d{9})$/);if(m){R0.phone='0'+m[1];tk.splice(i,j-i);break}i=j-1}
+if(/applied for/.test(tk.join(' '))){R0.applied=true;tk=tk.join(' ').replace(/applied for/g,' ').split(' ').filter(Boolean)}
+if(!R0.applied){for(let i=0;i<tk.length;i++){const w=tk[i];let m=w.match(/^([a-z]{2,4})-?(\d{3,6})$/),L='',g='',e=i+1;
+if(m&&!VSTOP.has(m[1])){L=m[1];g=m[2];while(e<tk.length&&/^\d+$/.test(tk[e])&&(g+tk[e]).length<=6){g+=tk[e];e++}}
+else if(/^[a-z]{2,4}$/.test(w)&&!VSTOP.has(w)&&e<tk.length&&/^\d{1,6}$/.test(tk[e])){L=w;while(e<tk.length&&/^\d+$/.test(tk[e])&&(g+tk[e]).length<=6){g+=tk[e];e++}}
+if(L&&g.length>=3&&g.length<=6){const dgt=g.length>4?g.slice(0,g.length-2):g,yr=g.length>4?g.slice(g.length-2):'';R0.plate=L.toUpperCase()+'-'+dgt+(yr?' '+yr:'');tk.splice(i,e-i);break}}}
+let t=' '+tk.join(' ')+' ';
+if(/\s(?:bike|motorcycle|motorbike)\s/.test(t)){R0.v='bike';t=t.replace(/\s(?:bike|motorcycle|motorbike)\s/g,' ')}
+const rv=t.match(/\s(?:received|advance|jama|paid)\s+(?:rs\.?\s*|rupees\s*)?(\d{2,6})\s/);if(rv){R0.rcv=+rv[1];t=t.replace(rv[0],' ')}
+const nm=t.match(/\s(?:name|naam|customer name|customer)\s+(?:is\s+)?([^\s\d]+(?:\s[^\s\d]+){0,2})/);
+const SVP=[['withoutDiesel',/\s(?:without diesel|no diesel|bina diesel)\s/],['withDiesel',/\s(?:with diesel|diesel wash|diesel)\s/],['fullWash',/\s(?:full wash|full)\s/],['halfWash',/\s(?:half wash|half)\s/]];
+const price=(txt,m)=>{const a=txt.slice(m.index+m[0].length-1),p=a.match(/^\s*(?:rs\.?\s*|rupees\s*|for\s+|at\s+|rate\s+|price\s+)*(\d{3,5})\s/);return p?+p[1]:0};
+SVP.forEach(([k,re])=>{const m=t.match(re);if(m){R0.svc.push({k,price:price(t,m)});t=t.slice(0,m.index)+' '+t.slice(m.index+m[0].length-1+(price(t,m)?t.slice(m.index+m[0].length-1).match(/^\s*(?:rs\.?\s*|rupees\s*|for\s+|at\s+|rate\s+|price\s+)*\d{3,5}/)[0].length:0))}});
+[['int',/\s(?:interior)(?: polish)?(?:\s+(owner|customer))?\s/,'intOwner','intCust'],['ext',/\s(?:exterior)(?: polish)?(?:\s+(owner|customer))?\s/,'extOwner','extCust']].forEach(([n,re,ko,kc])=>{const m=t.match(re);if(m){if(!m[1]){R0.warn.push((n=='int'?'Interior':'Exterior')+' polish: Owner ya Customer bolein')}else R0.svc.push({k:m[1]=='owner'?ko:kc,price:price(t,m)});t=t.replace(m[0],' ')}});
+(xsl()||[]).forEach(x=>{const nme=String(x[0]||x.name||'').toLowerCase();if(!nme)return;const i=t.indexOf(' '+nme+' ');if(i>=0){const m={index:i,0:' '+nme+' '},p=price(t,m);if(p)R0.xs.push([x[0]||x.name,p]);else R0.warn.push(nme+' ka rate bolein');t=t.replace(' '+nme+' ',' ')}});
+const cms0=(cms()||[]).map(x=>String(x));let co='';cms0.forEach(c=>{if(!co&&t.indexOf(' '+c.toLowerCase()+' ')>=0)co=c});
+const words=t.trim().split(' ').filter(Boolean);
+if(co){const i=words.indexOf(co.toLowerCase());let md=[];for(let j=i+1;j<words.length&&md.length<2;j++){const w=words[j];if(VSTOP.has(w)||/\d/.test(w))break;md.push(w)}R0.model=(co+' '+md.join(' ')).trim()}
+else{const m=t.match(/\smodel\s+([a-z]+(?:\s[a-z]+)?)/);if(m)R0.model=m[1]}
+if(R0.v=='bike'||(!co&&!R0.model)){const bl=(bms()||[]);bl.forEach(x=>{if(!R0.bm&&t.indexOf(' '+String(x).toLowerCase()+' ')>=0)R0.bm=x});if(R0.bm&&!R0.v)R0.v='bike'}
+let cu=nm?nm[1].split(' '):[];const cut=[];for(const w of cu){if(VSTOP.has(w)||(co&&w==co.toLowerCase()))break;cut.push(w)}R0.cust=cut.join(' ');
+gps().forEach(g=>{const n=String(g.name||'').toLowerCase();if(n&&(t.indexOf(' '+n+' ')>=0||(n.split(' ')[0].length>3&&t.indexOf(' '+n.split(' ')[0]+' ')>=0)))R0.grp=g.id});
+return R0}
+function vcApply(raw){const o=parseVoice(raw),got=[];if(o.v&&o.v!==V){vt(o.v)}
+if(o.applied){$('af').checked=true;applied(true);got.push('Applied for')}else if(o.plate){$('af').checked=false;applied(false);$('pl').value=fPl(o.plate.replace('-',' '));plHint();got.push('Plate '+$('pl').value)}
+if(V=='bike'){if(o.bm){BM=o.bm;rBm();got.push('Model '+o.bm)}}else if(o.model){$('md').value=fN(o.model);rCm();got.push('Model '+$('md').value)}
+if(o.grp){const g=gps().find(x=>x.id===o.grp);if(g){document.querySelectorAll('#gw input').forEach(c=>{c.checked=c.dataset.g===g.id});$('cu').value=g.name;$('ph').value=g.phone||'';got.push(g.name)}}
+else if(o.cust){$('cu').value=fN(o.cust);got.push('Naam '+$('cu').value)}
+if(o.phone){$('ph').value=fPh(o.phone);got.push('Phone '+$('ph').value)}
+o.svc.forEach(x=>{const op0=op(x.k);if(!op0.length)return;SEL.set(x.k,x.price||(op0.length==1?op0[0]:(SEL.get(x.k)||null)));got.push(SV[x.k]+(x.price?' Rs. '+x.price:''))});
+if(o.xs.length&&$('xcard').style.display!=='none'||o.xs.length){o.xs.forEach(x=>{XT=XT.filter(y=>y[0]!==x[0]);XT.push([x[0],x[1]]);got.push(x[0]+' Rs. '+x[1])});rXt()}
+rSl();if(o.note){$('nt').value=o.note;got.push('Note')}
+if(o.rcv){$('rcvn').value=o.rcv;try{rvU()}catch(e){}got.push('Received Rs. '+o.rcv)}
+return{o,got}}
+let VON=0,VRS=null,VFIN=null;
+const vcSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+const vcOK=()=>!!(NP().SpeechRecognition||vcSR());
+function vcUI(on){const b=$('vb2');if(!b)return;b.classList.toggle('vrec',!!on);b.innerHTML=on?ic('mic')+' Sun raha hoon… (rokne ke liye dabayen)':ic('mic')+' Awaz se entry'}
+const vs=t=>{const e=$('vs');if(e)e.textContent=t};
+function vcDone(txt){if(!VON)return;VON=0;vcUI(0);if(VFIN){try{VFIN()}catch(e){}VFIN=null}
+if(!txt){vs('Kuch sunai nahi diya. Dobara koshish karein.');return}const r=vcApply(txt);
+vs('🎤 "'+txt+'"\n'+(r.got.length?'✅ Bhara: '+r.got.join(', ')+'.':'Koi cheez samajh nahi aayi.')+(r.o.warn.length?'\n⚠ '+r.o.warn.join('; ')+'.':'')+'\nSab check kar lein, phir Save dabayen.')}
+async function vcToggle(){if(VON){vcStop();return}const N=NP().SpeechRecognition,lang=$('vl').value;vs('');
+if(N){try{const a=await N.available();if(!a||!a.available){vs('Is phone par awaz pehchan available nahi (Google app / Speech services chahiye).');return}
+let p=await N.checkPermissions();if(!p||p.speechRecognition!=='granted')p=await N.requestPermissions();if(!p||p.speechRecognition!=='granted'){vs('Microphone ki ijazat nahi mili. Phone Settings se allow karein.');return}
+VON=1;vcUI(1);vs('Boliye…');let last='';const hs=[];hs.push(await N.addListener('partialResults',d=>{const m=(d&&d.matches)||[];if(m[0]){last=m[0];vs('🎤 '+last)}}));hs.push(await N.addListener('listeningState',d=>{if(d&&d.status==='stopped')setTimeout(()=>vcDone(last),250)}));
+VFIN=()=>{hs.forEach(h=>{try{h.remove()}catch(e){}})};VRS={stop:()=>N.stop()};
+setTimeout(()=>{if(VON)N.stop().catch(()=>{})},25000);await N.start({language:lang,maxResults:3,partialResults:true,popup:false})}catch(e){VON=0;vcUI(0);vs('Awaz shuru nahi ho saki'+(e&&e.message?' ('+String(e.message).slice(0,60)+')':'')+'.')}return}
+const SR=vcSR();if(!SR){vs('Is browser mein awaz available nahi. Chrome use karein ya Android app.');return}
+const r=new SR();r.lang=lang;r.interimResults=true;r.continuous=false;let last='';r.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript+' ';last=t.trim();vs('🎤 '+last)};r.onerror=ev=>{vs(ev.error=='not-allowed'?'Microphone ki ijazat nahi mili.':'Awaz ka masla: '+ev.error)};r.onend=()=>vcDone(last);VRS=r;VON=1;vcUI(1);vs('Boliye…');try{r.start()}catch(e){VON=0;vcUI(0);vs('Shuru nahi ho saka.')}}
+function vcStop(){try{VRS&&VRS.stop&&VRS.stop()}catch(e){}}
+function vcInit(){const c=$('vcard');if(c)c.style.display=vcOK()?'':'none'}
+
 /* ---- do-tarfa sync: har record par 'u' (last change time), tombstones, pull/merge ---- */
 const SUK='cw_su',SKEYS=['cw_e','cw_c','cw_x','cw_emp','cw_s2'];
 let SUC=null;
@@ -483,7 +568,7 @@ const c={url,secret,on:true,last:0,err:''};gsPut(c);$('gsst').textContent='Test 
 try{const j=await gsPost(c,{op:'ping'});toast('Connect ho gaya: '+(j.name||'Sheet'));gsSnapPut({});SUC=null;gsInitStamp();gsRun()}catch(e){c.on=false;c.err='Connect nahi hua: '+String(e.message||e);gsPut(c);gsUI();toast('Connect nahi hua',1)}}
 function gsAll(){const c=gsGet();if(!c.url){toast('Pehle link save karein',1);return}gsSnapPut({});gsRun();toast('Poora data dobara bheja ja raha hai')}
 function gsOff(){ask('Sheet sync band karein? Sheet mein pehle se gaya data wahin rahe ga.',()=>{gsPut({});gsSnapPut({});rGs();toast('Sync band')})}
-setInterval(()=>{if(!document.hidden)gsKick(300)},40000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsKick(500)});setTimeout(()=>{const c=gsGet();if(c.on){try{gsInitStamp()}catch(e){}gsKick(800)}},1500);addEventListener('online',()=>gsKick(800));
+setInterval(()=>{if(!document.hidden)gsKick(300)},40000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsKick(500)});setTimeout(vcInit,300);setTimeout(()=>{const c=gsGet();if(c.on){try{gsInitStamp()}catch(e){}gsKick(800)}},1500);addEventListener('online',()=>gsKick(800));
 function rXt(){xVis();const l=xsl(),s=$('xsel');if(s){const c=s.value;s.innerHTML='<option value="">Service chunein…</option>'+l.map(x=>`<option>${esc(x)}</option>`).join('');s.value=l.includes(c)?c:''}
 $('xl').innerHTML=XT.map((x,i)=>`<span class="chip">${esc(x[0])} · ${R(x[1])} <b onclick="delXt(${i})" style="color:var(--bad);cursor:pointer;margin-left:4px" title="Hatayein">✕</b></span>`).join('')}
 function addXt(){const n=$('xsel').value,p=parseFloat($('xpr').value);if(!n){toast('Extra service chunein',1);return}if(!(p>0)){toast('Price likhein',1);return}XT.push([n,Math.round(p)]);$('xsel').value='';$('xpr').value='';$('er').textContent='';rXt();rSl()}
