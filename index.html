@@ -428,21 +428,30 @@ const L0=m[1],D0=m[2];const L=L0.replace(/[0-9]/g,c=>toL[c]||c),D=D0.replace(/[A
 let y=(m[3]||'').replace(/O/g,'0').replace(/I/g,'1');let sc=(L.length==3?3:1)+(D.length==4?3:1)+(y?1:0)+(L===L0?2:0)+(D===D0?2:0);if(!best||sc>best.sc)best={sc,v:L+'-'+D+(y?' '+y:'')}}});return best?best.v:''}
 async function nativeScan(){const P=NP(),Cm=P.Camera,Ml=P.CapacitorPluginMlKitTextRecognition;if(!Cm||!Ml){ss('Scan is not available in this app version. Please type the plate manually.');return}
 try{ss('📷 Opening camera…');const ph=await Cm.getPhoto({quality:85,resultType:'base64',source:'CAMERA',correctOrientation:true,width:1600});if(!ph||!ph.base64String){ss('No photo received.');return}
-ss('⏳ Reading text…');const r=await Ml.detectText({base64Image:ph.base64String,rotation:0});const pl=plateFrom(r&&r.text),car=carFrom(r&&r.text);
+ss('⏳ Reading text…');const r=await ocrAll(Ml,ph.base64String);const pl=plateFrom(r&&r.text),car=carFrom(r&&r.text);
 if(car&&V!='bike'){$('md').value=fN(car);rCm()}
 if(pl){$('af').checked=false;applied(false);$('pl').value=fPl(pl.replace('-',' '));plHint()}
-if(pl||car){ss('✅ '+[pl&&('Plate: '+$('pl').value),car&&('Vehicle: '+car)].filter(Boolean).join(' · ')+' detected. Please double-check.')}
+if(pl||car){const seen0=[...new Set(String((r&&r.text)||'').split('\n').map(s=>s.trim()).filter(s=>s.length>1))].slice(0,8).join(' | ');ss('✅ '+[pl&&('Plate: '+$('pl').value),car&&('Vehicle: '+car)].filter(Boolean).join(' · ')+' detected. Please double-check.'+(car||V=='bike'?'':' Model not found. Text read: '+seen0.slice(0,120)))}
 else{const seen=String((r&&r.text)||'').split('\n').filter(Boolean).slice(0,3).join(' | ');ss(seen?'No plate found. Text seen: '+seen.slice(0,80)+'. Please type it manually.':'No plate found. Please type it manually.')}}
 catch(e){const m=String((e&&e.message)||e||'');ss(/cancel|dismiss/i.test(m)?'Scan cancelled.':'Scan failed'+(m?' ('+m.slice(0,70)+')':'')+'. Keep internet on for the first scan, then try again.')}}
 
 const MODELS={Honda:['City','Civic','Vezel','BR-V','HR-V','Accord','Freed','Grace','Insight','Fit*','N-Box*','Stream*'],Toyota:['Corolla','Yaris','Fortuner','Hilux','Prado','Land Cruiser','Vitz','Aqua','Passo','Revo','Camry','Prius','Hiace','Rush','Axio','Allion','Premio','Harrier','Belta','Raize','Surf'],Suzuki:['Alto','Cultus','Swift','Wagon R','Mehran','Bolan','Every','Jimny','Ravi','Khyber','Liana','Baleno','Vitara','Ciaz*','APV'],Hyundai:['Tucson','Elantra','Sonata','Santro','Staria','Porter','Ioniq','Santa Fe'],Kia:['Sportage','Picanto','Stonic','Sorento','Carnival','Rio*','Cerato','Seltos'],Nissan:['Dayz','Sunny','Juke','Clipper','X-Trail','Roox','Note*','Kicks','Patrol'],Daihatsu:['Mira','Cuore','Hijet','Charade','Terios','Tanto','Coure','Move*','Esse'],Changan:['Alsvin','Oshan','Karvaan','Kaghan','Eado','Uni-T'],MG:['HS*','ZS*','MG5*','Marvel R'],Proton:['Saga','X70','Persona'],DFSK:['Glory','Seres'],BMW:['X5*','320i*'],Audi:['A4*','A6*','Q7*']};
 const COMPANIES_X=['Honda','Toyota','Suzuki','Hyundai','Kia','Nissan','Daihatsu','Changan','MG','Proton','DFSK','BMW','Audi','Mercedes','Lexus','Mitsubishi','Mazda','Subaru'];
-function carFrom(t){const norm=' '+String(t||'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()+' ',j=norm.replace(/ /g,'');
+function carFrom(t){const up=String(t||'').toUpperCase(),norm0=' '+up.replace(/[^A-Z0-9]+/g,' ').trim()+' ',normB=' '+up.replace(/[01|!5]/g,c=>({0:'O',1:'I','|':'I','!':'I',5:'S'}[c])).replace(/[^A-Z0-9]+/g,' ').trim()+' ',norm=norm0+' '+normB,j=norm.replace(/ /g,'');
 const has=w=>{const n=' '+w.toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()+' ';return norm.indexOf(n)>=0||(w.replace(/[^A-Za-z0-9]/g,'').length>=4&&j.indexOf(w.toUpperCase().replace(/[^A-Z0-9]/g,''))>=0&&n.trim().indexOf(' ')<0)};
+const lev=(x,y)=>{const d=[];for(let i=0;i<=x.length;i++){d[i]=[i];for(let k=1;k<=y.length;k++)d[i][k]=i?0:k}for(let i=1;i<=x.length;i++)for(let k=1;k<=y.length;k++)d[i][k]=Math.min(d[i-1][k]+1,d[i][k-1]+1,d[i-1][k-1]+(x[i-1]==y[k-1]?0:1));return d[x.length][y.length]};
+const toks=norm.trim().split(' ').filter(Boolean),fz=m=>{const u=m.toUpperCase().replace(/[^A-Z0-9]/g,'');return u.length>=5&&!/ /.test(m)&&toks.some(w=>w.length>=5&&Math.abs(w.length-u.length)<=1&&lev(w,u)<=1)};
 let co='';const cl=COMPANIES_X.concat((cms()||[]).map(String));cl.forEach(c=>{if(!co&&has(c))co=c});
-let md='',mco='';for(const c in MODELS){for(const m0 of MODELS[c]){const weak=m0.slice(-1)=='*',m=weak?m0.slice(0,-1):m0;if(weak&&!(co&&co.toLowerCase()==c.toLowerCase()))continue;if(has(m)&&m.length>md.length){md=m;mco=c}}}
+let md='',mco='';for(const c in MODELS){for(const m0 of MODELS[c]){const weak=m0.slice(-1)=='*',m=weak?m0.slice(0,-1):m0;if(weak&&!(co&&co.toLowerCase()==c.toLowerCase()))continue;if((has(m)||fz(m))&&m.length>md.length){md=m;mco=c}}}
 if(md&&!co)co=mco;if(md&&co&&co.toLowerCase()!==mco.toLowerCase())co=mco;
 return co?(co+(md?' '+md:'')):''}
+
+function loadImg(b64){return new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src='data:image/jpeg;base64,'+b64})}
+async function ocrVariants(b64){const out=[b64];try{const im=await loadImg(b64),W=im.naturalWidth,H=im.naturalHeight;
+const cut=(x,y,w,h,enh)=>{const c=document.createElement('canvas'),sc=Math.min(2.5,1800/Math.max(w,h));c.width=Math.max(8,Math.round(w*sc));c.height=Math.max(8,Math.round(h*sc));const g=c.getContext('2d');g.filter=enh?'grayscale(1) contrast(1.7)':'none';g.drawImage(im,x,y,w,h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.92).split(',')[1]};
+out.push(cut(0,0,W,H,true));[[0,0,W,H*.55],[0,H*.45,W,H*.55],[0,0,W*.55,H],[W*.45,0,W*.55,H],[W*.2,H*.15,W*.6,H*.7]].forEach(r=>out.push(cut(r[0],r[1],r[2],r[3],false)));
+out.push(cut(W*.2,H*.15,W*.6,H*.7,true))}catch(e){}return out}
+async function ocrAll(Ml,b64){const vs=await ocrVariants(b64),tx=[];for(const v of vs){try{const r=await Ml.detectText({base64Image:v,rotation:0});if(r&&r.text)tx.push(r.text)}catch(e){if(!tx.length&&v===vs[0])throw e}}return{text:tx.join('\n')}}
 function scanBtn(){if(isNative()){nativeScan();return}if(window.claude&&claude.use){$('sc').click();return}ss('⚠ Scan works only in the Android app (APK). In a browser or on a computer, please type the plate manually.')}
 
 
