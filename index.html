@@ -107,8 +107,7 @@ nav.bn{display:none}.sheet,.ov{display:none}
 #tw{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
 .toast{display:flex;align-items:center;gap:9px;background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:ti .25s ease}.toast.bad{background:#b91c1c}.toast.out{opacity:0;transform:translateY(8px);transition:.35s}
 @keyframes ti{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#pinS{display:none;position:fixed;inset:0;z-index:90;background:var(--bg);align-items:center;justify-content:center;padding:20px}.pbox{width:100%;max-width:320px;text-align:center}.pbox img{width:68px;height:68px;border-radius:16px;object-fit:cover}.pbox h2{margin:12px 0 2px;font-size:18px}.pdots{display:flex;gap:14px;justify-content:center;margin:16px 0}.pdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);display:block}.pdots i.on{background:var(--acc)}.pkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pkeys button{font-size:22px;padding:15px 0;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
-body.norec [data-n="rec"],body.norec [data-g="rec"],body.mgr [data-n="dash"],body.mgr [data-n="exp"],body.mgr [data-n="set"],body.mgr .own,body.mgr #hero,body.mgr #ms .mg button:nth-child(n+2){display:none!important}
+body.norec [data-n="rec"],body.norec [data-g="rec"]{display:none!important}
 .dcr{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}.dcr b{font-variant-numeric:tabular-nums}
 #lgn{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);align-items:center;justify-content:center;padding:20px;overflow:auto}
 .lbox{width:100%;max-width:380px;background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;border:1px solid var(--bd)}
@@ -220,10 +219,6 @@ body.local .lo{display:none!important}
 <div class="c"><div class="ct">Google Sheet sync</div><div class="sub" style="margin:0 0 12px">Har entry, payment aur expense saath saath aap ki Google Sheet mein chali jati hai (app se sheet ki taraf). Internet na ho to baad mein khud chali jati hai.</div>
 <label>Web app link</label><input id="gsu" placeholder="https://script.google.com/macros/s/.../exec" autocapitalize="none" autocorrect="off" spellcheck="false"><label style="margin-top:10px">Secret</label><input id="gss" placeholder="Script mein likha hua secret" autocapitalize="none" autocorrect="off" spellcheck="false">
 <div class="row" style="margin:12px 0"><button class="btn" onclick="gsSave()"><i data-i="check"></i> Save &amp; connect</button><button class="btn b2" onclick="gsAll()">Poora data dobara bhejein</button><button class="btn b2" onclick="gsOff()">Band karein</button></div><div id="gsst" class="sub" style="margin:0"></div></div>
-<div class="c"><div class="ct">App lock (PIN)</div><div class="sub" style="margin:0 0 10px" id="pins"></div>
-<div class="g2"><div><label>New PIN (4 digits)</label><input id="po1" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div><div><label>Repeat PIN</label><input id="po2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><div class="row" style="margin:8px 0 14px"><button class="btn" onclick="pinSet()">Set / change PIN</button><button class="btn bd" onclick="pinOff()">Remove PIN</button></div>
-<label>Auto-lock after leaving the app</label><select id="pa" onchange="pinAuto()"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="0">Never (only when app starts)</option></select>
-<div class="sm" style="margin-top:12px">This lock is set per device. It is a convenience lock, not strong security. If you forget the PIN, the app data on that device must be cleared (with Sheet sync on, the data comes back from the Sheet).</div></div>
 <div class="c"><div class="ct">Records page</div><label class="chk" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="srec" onchange="recToggle(this.checked)" style="width:auto"> Show “Records” in the menu</label><div class="sm" style="margin-top:8px">Hidden by default. Your entries are not deleted, only the page is hidden.</div></div>
 <div class="c"><div class="ct">Theme</div><div class="row"><button class="btn b2" onclick="theme('auto')">Auto</button><button class="btn b2" onclick="theme('light')"><i data-i="sun"></i> Light</button><button class="btn b2" onclick="theme('dark')"><i data-i="moon"></i> Dark</button></div></div>
 <div class="c"><div class="ct">Import old data (Backup JSON)</div><div class="sub" style="margin:0 0 10px">Choose a Backup (JSON) file from the old page or paste its text.</div><input type="file" accept=".json,application/json" onchange="impF(this.files[0])"><textarea id="imt" rows="4" placeholder="Or paste JSON here" style="margin-top:10px"></textarea><button class="btn b2" style="margin-top:10px" onclick="impGo()"><i data-i="upload"></i> Import</button><div class="err" id="ime"></div></div>
@@ -240,7 +235,6 @@ body.local .lo{display:none!important}
 <div class="ov" id="mo" onclick="more(false)" style="z-index:30"></div>
 <div class="sheet" id="ms"></div>
 <div id="tw"></div>
-<div id="pinS"><div class="pbox"><img id="pinLg" alt=""><h2>Enter PIN</h2><div class="sm" id="pinT">App is locked</div><div class="pdots" id="pind"></div><div class="err" id="pine"></div><div class="pkeys" id="pink"></div></div></div>
 <div class="ov" id="dcm"><div class="c" style="max-width:380px;margin:0;width:100%;max-height:92vh;overflow:auto"><div style="font-size:16px;font-weight:700;margin-bottom:10px">Close day</div><label>Date</label><input type="date" id="dcd" onchange="dcRender()"><div id="dcb" style="margin:12px 0"></div><label>Cash counted in hand (optional)</label><input id="dcc" type="number" inputmode="decimal" min="0" oninput="dcRender()"><div class="err" id="dce"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn b2" onclick="dcHide()">Cancel</button><button class="btn" onclick="dcSave()">Close day</button></div></div></div>
 <div class="ov" id="cb"><div class="c" style="max-width:340px;margin:0;width:100%"><div id="cm" style="font-size:15px;font-weight:600;margin-bottom:16px"></div><div id="cpa" style="display:none;margin-bottom:14px"><label>Amount received (Rs.)</label><input id="cpai" type="number" inputmode="decimal" min="0"></div><div id="cpw" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px"><button class="opt on" id="cp-cash" onclick="cpm('cash')">Cash</button><button class="opt" id="cp-wallet" onclick="cpm('wallet')">JazzCash / EasyPaisa</button><button class="opt" id="cp-bank" onclick="cpm('bank')">Bank Account</button></div><div class="row" style="justify-content:flex-end"><button class="btn b2" onclick="cy(false)">Cancel</button><button class="btn bd" onclick="cy(true)">Haan, karein</button></div></div></div>
 <div id="lgn"><div class="lbox"><div class="ltop"><img id="lg3" alt=""><h1>Bismillah Service Station</h1><p>Car · Bike · Carpet management</p></div><div class="lbody"><label>Username</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off"><label style="margin-top:12px">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div class="err" id="le"></div><button class="btn lg" id="lb" style="margin-top:16px" onclick="login()">Login</button></div></div></div>
@@ -335,7 +329,7 @@ const hm=d=>d.toTimeString().slice(0,5);
 const tm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');if(!m)return t||'';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m[2]+' '+ap};
 const dd=(d,t)=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'})+(t?', '+tm(t):'');
 function more(s){const on=s===undefined?!$('ms').classList.contains('on'):s;$('ms').classList.toggle('on',on);$('mo').style.display=on?'flex':'none'}
-function go(id){if(ROLE==='m'&&['dash','exp','set'].includes(id))id='today';if(id==='rec'&&!S().sr)id='today';document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+function go(id){if(id==='rec'&&!S().sr)id='today';document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
 const mo=['rec','exp','set'].includes(id);
 document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===id||(b.dataset.n==='more'&&mo)));
 more(false);
@@ -343,7 +337,7 @@ more(false);
 function init(){mig();
 $('nv').innerHTML=NAV.map(n=>`<button class="nb" data-n="${n[0]}" onclick="go('${n[0]}')">${ic(n[1])}<span>${n[2]}</span></button>`).join('');
 $('bn').innerHTML=BN.map(n=>`<button class="${n[0]=='new'?'fab':''}" data-n="${n[0]}" onclick="${n[0]=='more'?'more()':`go('${n[0]}')`}"><span class="bi">${ic(n[1],n[0]=='new'?26:22)}</span><span>${n[2]}</span></button>`).join('');
-$('ms').innerHTML=`<div class="grab"></div><div class="mg">${[['rec','archive','Records'],['exp','wallet','Expenses'],['set','sliders','Settings']].map(n=>`<button data-g="${n[0]}" onclick="go('${n[0]}')">${ic(n[1])}${n[2]}</button>`).join('')}</div><div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="btn b2" style="flex:1" onclick="theme()">${ic('moon')} Theme: <span class="thl"></span></button><button class="btn bd lo" style="flex:1" onclick="logout()">${ic('logout')} Logout</button><button class="btn b2" id="lkb" style="flex:1;display:none" onclick="lockNow()">🔒 Lock</button></div>`;
+$('ms').innerHTML=`<div class="grab"></div><div class="mg">${[['rec','archive','Records'],['exp','wallet','Expenses'],['set','sliders','Settings']].map(n=>`<button data-g="${n[0]}" onclick="go('${n[0]}')">${ic(n[1])}${n[2]}</button>`).join('')}</div><div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="btn b2" style="flex:1" onclick="theme()">${ic('moon')} Theme: <span class="thl"></span></button><button class="btn bd lo" style="flex:1" onclick="logout()">${ic('logout')} Logout</button></div>`;
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
 $('tb').innerHTML=['daily','weekly','monthly','yearly'].map(p=>`<button data-p="${p}" onclick="setP('${p}')">${p[0].toUpperCase()+p.slice(1)}</button>`).join('');
 const n=new Date();$('em').value=D(n).slice(0,7);$('c_m').value=D(n).slice(0,7);rRows();$('lg').src=LG;$('lg2').src=LG;
@@ -469,30 +463,11 @@ function scanBtn(){if(isNative()){nativeScan();return}if(window.claude&&claude.u
 
 
 /* ---- Roles / PIN lock, Day close, Staff attendance ---- */
-let ROLE='o',PB='',PBAD=0,PLOCK=0,HID=0;
-const own=()=>{if(ROLE==='m'){toast('Ye sirf Owner kar sakta hai',1);return false}return true};
-const PINK='cw_pin',pinCfg=()=>{try{return JSON.parse(localStorage.getItem(PINK)||'{}')}catch(e){return{}}},pinPut=c=>{try{localStorage.setItem(PINK,JSON.stringify(c))}catch(e){}};
-async function pinHash(p,s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'h'+hsh(s+':'+p)}}
+const PINK='cw_pin';
 function applyRec(){document.body.classList.toggle('norec',!S().sr)}
 function recToggle(on){const s=ld('cw_s2',{});s.sr=!!on;sv('cw_s2',s);applyRec();if(!on&&document.querySelector('.pg.on').id==='p-rec')go('today');toast(on?'Records page is now shown in the menu':'Records page is hidden')}
-function applyRole(){applyRec();document.body.classList.toggle('mgr',ROLE==='m');const p=document.querySelector('.pg.on');if(ROLE==='m'&&p&&['dash','exp','set'].includes(p.id.slice(2)))go('today');const lb=$('lkb');if(lb)lb.style.display=pinCfg().o?'':'none'}
-function pinDots(){const e=$('pind');if(e)e.innerHTML=[0,1,2,3].map(i=>`<i class="${i<PB.length?'on':''}"></i>`).join('')}
-function lockNow(){if(!pinCfg().o)return;ROLE='m';applyRole();PB='';pinDots();$('pine').textContent='';$('pinLg').src=LG;$('pinS').style.display='flex';more(false)}
-async function pinKey(k){if(PLOCK>Date.now()){$('pine').textContent='Thori der baad koshish karein.';return}
-if(k==='b'){PB=PB.slice(0,-1);pinDots();return}if(PB.length>=4)return;PB+=k;pinDots();if(PB.length<4)return;
-const c=pinCfg(),h=await pinHash(PB,c.s||'');PB='';const r=h===c.o?'o':'';
-if(r){ROLE=r;PBAD=0;$('pinS').style.display='none';$('pine').textContent='';applyRole();pinDots();return}
-PBAD++;pinDots();$('pine').textContent='PIN ghalat hai.';if(PBAD>=5){PLOCK=Date.now()+30000;PBAD=0;$('pine').textContent='Bohat ghalat koshishen. 30 second rukein.'}}
-function pinInit(){{const c0=pinCfg();if(c0.m){delete c0.m;pinPut(c0)}}$('pink').innerHTML=['1','2','3','4','5','6','7','8','9','','0','b'].map(k=>k===''?'<span></span>':`<button onclick="pinKey('${k}')">${k==='b'?'⌫':k}</button>`).join('');pinDots();
-document.addEventListener('keydown',e=>{if($('pinS').style.display!=='flex')return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('b')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=Date.now();return}const c=pinCfg();if(c.o&&HID&&c.a!==0&&Date.now()-HID>(c.a||5)*60000&&$('pinS').style.display!=='flex')lockNow()});
-if(pinCfg().o)lockNow();else applyRole()}
-function rPin(){const c=pinCfg(),e=$('pins');if(!e)return;e.textContent=c.o?'Lock is ON':'Lock is OFF. Set a PIN to turn it on.';$('pa').value=String(c.a===undefined?5:c.a);const r=$('srec');if(r)r.checked=!!S().sr}
-async function pinSet(){const a=$('po1').value,b2=$('po2').value;if(!/^\d{4}$/.test(a)){toast('PIN must be 4 digits',1);return}if(a!==b2){toast('The two PINs do not match',1);return}
-const c=pinCfg();c.s=c.s||String(Math.random()).slice(2)+Date.now();c.o=await pinHash(a,c.s);delete c.m;pinPut(c);$('po1').value='';$('po2').value='';rPin();applyRole();toast('PIN saved')}
-function pinOff(){ask('Remove the PIN and turn the lock off?',()=>{pinPut({});rPin();applyRole();toast('Lock turned off')})}
-function pinAuto(){const c=pinCfg();c.a=+$('pa').value;pinPut(c)}
-
+function rPin(){const r=$('srec');if(r)r.checked=!!S().sr}
+function pinInit(){try{localStorage.removeItem(PINK)}catch(e){}applyRec()}
 const DCL=()=>ld('cw_dc',[]),dcOf=d=>DCL().find(x=>x.date===d),tsOf=(d,t)=>{const v=Date.parse(d+'T'+(t||'00:00')+':00');return isNaN(v)?0:v};
 const lockedR=r=>{const c=dcOf(r.date);return !!(c&&tsOf(r.date,r.time)<=c.t)};
 const lockMsg=()=>toast('This day is closed. The Owner can reopen it.',1);
@@ -503,13 +478,13 @@ function dcOpen(){$('dcd').value=D();$('dcc').value='';$('dce').textContent='';d
 function dcHide(){$('dcm').style.display='none'}
 function dcRender(){const d=$('dcd').value||D(),s=dcSum(d),c=parseFloat($('dcc').value),r=(l,v,x)=>`<div class="dcr"><span>${l}</span><b${x?' style="color:'+x+'"':''}>${v}</b></div>`;
 let h=r('Entries',s.cars+' cars · '+s.bikes+' bikes')+r('Carpets',s.cp)+r('Income (billed)',R(s.inc))+r('Received on this day',R(s.rcv))+r('Unpaid balance (these entries)',R(s.bal),s.bal?'var(--bad)':'');
-if(ROLE==='o')h+=r('Expenses',R(s.ex))+r('Profit',R(s.profit));
+h+=r('Expenses',R(s.ex))+r('Profit',R(s.profit));
 h+=r('Expected cash in hand',R(s.exp))+'<div class="sm">Cash received (and payments with no method chosen) minus the day’s expenses.</div>';
 if(!isNaN(c)){const df=c-s.exp;h+=r('Difference',df===0?'Matches ✓':(df<0?'Short '+R(-df):'Extra '+R(df)),df===0?'var(--ok)':'var(--bad)')}
 if(dcOf(d))h+='<div class="sm" style="margin-top:8px;color:var(--warn)">This day was already closed. Closing again will replace the earlier summary.</div>';$('dcb').innerHTML=h}
 function dcSave(){const d=$('dcd').value||D();if(d>D()){$('dce').textContent='Future dates cannot be closed.';return}const s=dcSum(d),c=parseFloat($('dcc').value),n=new Date();
-const rec={id:d,date:d,t:Date.now(),tm:hm(n),by:ROLE,...s,counted:isNaN(c)?null:c,diff:isNaN(c)?null:c-s.exp};const l=DCL().filter(x=>x.date!==d);l.push(rec);l.sort((x,y)=>x.date.localeCompare(y.date));sv('cw_dc',l);dcHide();toast('Day closed');rDc();rDch()}
-function dcReopen(d){if(!own())return;ask('Reopen '+d+'? Its entries can be edited and deleted again.',()=>{sv('cw_dc',DCL().filter(x=>x.date!==d));toast('Day reopened');rDc();rDch()})}
+const rec={id:d,date:d,t:Date.now(),tm:hm(n),by:'o',...s,counted:isNaN(c)?null:c,diff:isNaN(c)?null:c-s.exp};const l=DCL().filter(x=>x.date!==d);l.push(rec);l.sort((x,y)=>x.date.localeCompare(y.date));sv('cw_dc',l);dcHide();toast('Day closed');rDc();rDch()}
+function dcReopen(d){ask('Reopen '+d+'? Its entries can be edited and deleted again.',()=>{sv('cw_dc',DCL().filter(x=>x.date!==d));toast('Day reopened');rDc();rDch()})}
 function rDc(){const e=$('dcwT');if(!e)return;const t=D(),c=dcOf(t);
 e.innerHTML=c?`<div class="c row" style="align-items:center;justify-content:space-between;margin-bottom:12px"><div class="sm"><b style="color:var(--ok)">✅ Day closed at ${esc(tm(c.tm))}</b><br>Income ${R(c.inc)}${c.diff==null?'':' · Cash '+(c.diff===0?'matches':(c.diff<0?'short '+R(-c.diff):'extra '+R(c.diff)))}</div><div class="row"><button class="btn b2" onclick="dcOpen()">Close again</button><button class="btn bd own" onclick="dcReopen('${t}')">Reopen</button></div></div>`:`<div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn b2" onclick="dcOpen()">${ic('check',16)} Close day</button></div>`}
 function rDch(){const e=$('dch');if(!e)return;const l=DCL().slice().reverse().slice(0,40);e.innerHTML=l.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Closed</th><th>Entries</th><th>Income</th><th>Received</th><th>Unpaid</th><th>Expenses</th><th>Profit</th><th>Cash</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td>${c.date}</td><td>${esc(tm(c.tm))}${c.by=='m'?' (Mgr)':''}</td><td>${c.cars+c.bikes}${c.cp?' +'+c.cp+' carpet':''}</td><td>${R(c.inc)}</td><td>${R(c.rcv)}</td><td>${R(c.bal)}</td><td>${R(c.ex)}</td><td>${R(c.profit)}</td><td>${c.diff==null?'-':(c.diff===0?'✓':(c.diff<0?'Short '+R(-c.diff):'Extra '+R(c.diff)))}</td><td><button class="btn b2" onclick="dcReopen('${c.date}')">Reopen</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="sm">No days closed yet. Use “Close day” on the Today page.</div>'}
@@ -616,7 +591,7 @@ if(e.model&&e.plate)meta.push(['Model',esc(e.model)]);if(e.cust)meta.push(['Cust
 const lines=['Receipt #'+e.id.slice(-6),'Date: '+e.date+' '+tm(e.time),'Vehicle: '+(e.v=='car'?'Car':'Bike')+' '+pl2(e),''].concat(nm.map(i=>i[0]+': '+i[1]));
 rcRender({s,meta,paid:e.paid,items:nm,total:e.total,note:e.note,phone:e.phone,t:waTxt(s,lines,e.total)})}
 function viewR(id){const e=E().find(x=>x.id==id);if(e)rcpt(e)}
-function delE(id){if(!own())return;const e0=E().find(x=>x.id==id);if(e0&&lockedR(e0)){lockMsg();return}ask('Entry delete karein?',()=>{sv('cw_e',E().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
+function delE(id){const e0=E().find(x=>x.id==id);if(e0&&lockedR(e0)){lockMsg();return}ask('Entry delete karein?',()=>{sv('cw_e',E().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
 const row=e=>`<div class="c ent li"><div class="lf"><div class="vi">${ic(e.v=='car'?'car':'bike',22)}</div><div style="min-width:0"><div><span class="plate">${esc(pl2(e))}</span> <span class="mut">${esc([e.plate?e.model:'',e.cust,e.phone].filter(Boolean).join(' · '))}</span></div><div class="sm">${esc(tm(e.time))} · ${e.svc.map(sn).join(', ')}</div></div></div><div class="row" style="align-items:center"><span class="amt">${R(e.total)}</span>${stb('e',e)}<button class="btn b2" onclick="editE('${e.id}')">${ic('plus',16)} Add service</button><button class="btn b2" onclick="viewR('${e.id}')">${ic('receipt',16)} Receipt</button><button class="btn bd own" onclick="delE('${e.id}')" aria-label="Delete">${ic('trash',16)}</button></div></div>`;
 const kpi=(l,v,i,c)=>`<div class="c st"><i class="ico ${c||''}">${ic(i,22)}</i><div><div class="v">${v}</div><div class="l">${l}</div></div></div>`;
 function rToday(){const t=D(),a=E().filter(e=>e.date==t).reverse(),ct=C().filter(e=>e.date==t),ex=X().filter(x=>x.date==t).reduce((q,x)=>q+Number(x.amt),0),inc=a.concat(ct).reduce((s,e)=>s+e.total,0);$('tdl').textContent=dd(t);
@@ -733,8 +708,8 @@ const items=e.rows.map(r=>[r[0]+' × '+r[1]+' ft × '+r[2],(r[0]*r[1]*r[2]).toFi
 const lines=['Receipt #'+e.id.slice(-6),'Date: '+dd(e.date,e.time),'Customer: '+e.name,''].concat(items.map(i=>i[0]+': '+i[1]));
 rcRender({s,meta,paid:e.paid,items,total:e.total,phone:e.phone,t:waTxt(s,lines,e.total)})}
 function viewC(id){const e=C().find(x=>x.id==id);if(e)rcptC(e)}
-function delC(id){if(!own())return;const c0=C().find(x=>x.id==id);if(c0&&lockedR(c0)){lockMsg();return}ask('Entry delete karein?',()=>{sv('cw_c',C().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
-function delX(id){if(!own())return;const x0=X().find(x=>x.id==id);if(x0&&lockedR(x0)){lockMsg();return}ask('Delete?',()=>{sv('cw_x',X().filter(x=>x.id!=id));toast('Expense delete ho gaya');rX()})}
+function delC(id){const c0=C().find(x=>x.id==id);if(c0&&lockedR(c0)){lockMsg();return}ask('Entry delete karein?',()=>{sv('cw_c',C().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
+function delX(id){const x0=X().find(x=>x.id==id);if(x0&&lockedR(x0)){lockMsg();return}ask('Delete?',()=>{sv('cw_x',X().filter(x=>x.id!=id));toast('Expense delete ho gaya');rX()})}
 
 /* ---- Receipt as PNG: draw #rc onto a canvas (works offline) ---- */
 function rcCanvas(){const rc=$('rc'),W=520,PAD=26,sc=2,paid=rc.classList.contains('paid'),F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';
