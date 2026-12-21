@@ -22,6 +22,7 @@ body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Noto S
 i{font-style:normal}i[data-i]{display:inline-flex;align-items:center}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 aside{width:232px;background:var(--card);border-right:1px solid var(--bd);position:fixed;inset:0 auto 0 0;padding:20px 12px 14px;display:flex;flex-direction:column;z-index:5}
+.syb{position:fixed;top:8px;right:10px;z-index:25;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;background:var(--card,#fff);border:1px solid var(--bd);cursor:pointer;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}.syb.ok{color:var(--ok)}.syb.wait{color:#d97706}.syb.bad{color:var(--bad)}.syb.off{color:var(--mut)}@media print{.syb{display:none!important}}
 .logo{display:flex;align-items:center;justify-content:center;text-align:left;gap:10px;padding:0 6px 16px;border-bottom:1px solid var(--bd);margin-bottom:12px}
 .logo img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 3px var(--accbg)}.logo b{display:block;font-size:15px;line-height:1.15}.logo small{font-size:11px;color:var(--mut)}
 #nv{display:flex;flex-direction:column;gap:2px}
@@ -136,6 +137,7 @@ body.local .lo{display:none!important}
 </style>
 </head>
 <body>
+<div id="syb" class="syb" style="display:none" onclick="go('set')"></div>
 <aside>
 <div class="logo"><img id="lg" alt=""><div><b>Bismillah</b><small>Service Station</small></div></div>
 <div id="nv"></div>
@@ -155,7 +157,7 @@ body.local .lo{display:none!important}
 <div><label>Plate number *</label><input id="pl" placeholder="BWP-0839 13" autocapitalize="characters" autocomplete="off" oninput="fm(this,fPl);plHint()"><label class="chk"><input type="checkbox" id="af" onchange="applied(this.checked)"> Applied for (no plate number yet)</label></div><div><label>Model (optional)</label><div class="chips" id="cmw" style="margin:0 0 8px;padding:0;border:0"></div><input id="md" placeholder="Suzuki Cultus" oninput="fm(this,fN);rCm()"></div><div><label>Customer name (optional)</label><input id="cu" oninput="fm(this,fN);gSync()"><div id="gw"></div></div><div><label>Customer phone (optional)</label><input id="ph" type="tel" inputmode="tel" placeholder="0300-1234567" oninput="fm(this,fPh)"></div>
 </div><div class="hint" id="plh"></div></div>
 <div class="c"><div class="ct">Services</div><div id="sl"></div></div>
-<div class="c" id="xcard"><div class="ct">Extra services</div><div class="row" style="align-items:flex-end"><div style="flex:2;min-width:160px"><label>Service</label><select id="xsel"></select></div><div style="flex:1;min-width:110px"><label>Price (Rs.)</label><input id="xpr" type="number" inputmode="decimal" min="0" placeholder="0" onkeydown="if(event.key==='Enter'){event.preventDefault();addXt()}"></div><button class="btn b2" onclick="addXt()"><i data-i="plus"></i> Add</button></div><div class="chips" id="xl" style="margin:12px 0 0;padding:0;border:0"></div></div>
+<div class="c" id="xcard"><div class="ct">Extra services</div><div class="row" style="align-items:flex-end"><div style="flex:2;min-width:160px"><label>Service</label><select id="xsel"></select></div><div style="flex:1;min-width:110px"><label>Price (Rs.)</label><input id="xpr" type="number" inputmode="decimal" min="0" placeholder="0" onkeydown="if(event.key==='Enter'){event.preventDefault();addXt()}"></div><button class="btn b2" onclick="addXt()"><i data-i="plus"></i> Add</button></div><div class="chips" id="xtl" style="margin:12px 0 0;padding:0;border:0"></div></div>
 </div>
 <div class="side">
 <div class="c"><div class="ct">Notes</div><textarea id="nt" rows="2"></textarea></div>
@@ -219,7 +221,11 @@ body.local .lo{display:none!important}
 <div class="c"><div class="ct">Google Sheet sync</div><div class="sub" style="margin:0 0 12px">Har entry, payment aur expense saath saath aap ki Google Sheet mein chali jati hai (app se sheet ki taraf). Internet na ho to baad mein khud chali jati hai.</div>
 <label>Web app link</label><input id="gsu" placeholder="https://script.google.com/macros/s/.../exec" autocapitalize="none" autocorrect="off" spellcheck="false"><label style="margin-top:10px">Secret</label><input id="gss" placeholder="Script mein likha hua secret" autocapitalize="none" autocorrect="off" spellcheck="false">
 <div class="row" style="margin:12px 0"><button class="btn" onclick="gsSave()"><i data-i="check"></i> Save &amp; connect</button><button class="btn b2" onclick="gsAll()">Poora data dobara bhejein</button><button class="btn b2" onclick="gsOff()">Band karein</button></div><div id="gsst" class="sub" style="margin:0"></div></div>
+<div class="c"><div class="ct">Thermal printer</div><div class="g2"><div><label>Print method</label><select id="prm" onchange="prSave()"><option value="rawbt">RawBT app (Android, recommended)</option><option value="ble">Bluetooth direct (Chrome, BLE printers)</option><option value="share">Share image (any printer app)</option></select></div><div><label>Paper width</label><select id="prw" onchange="prSave()"><option value="58">58 mm</option><option value="80">80 mm</option></select></div></div><div class="row" style="margin:12px 0"><button class="btn" onclick="thermalTest()">Test print</button></div><div class="sm">Android: install the free “RawBT” app, pair your Bluetooth printer inside it, and choose it as the default printer. Then use “Thermal print” on any receipt. This setting is per device.</div></div>
+<div class="c"><div class="ct">Recycle bin</div><div id="bin"></div></div>
 <div class="c"><div class="ct">Records page</div><label class="chk" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="srec" onchange="recToggle(this.checked)" style="width:auto"> Show “Records” in the menu</label><div class="sm" style="margin-top:8px">Hidden by default. Your entries are not deleted, only the page is hidden.</div></div>
+<div class="c"><div class="ct">Monthly rent (auto)</div><label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rtOn" onchange="rentSave()"> Add rent to Expenses every month</label><div class="g2" style="margin-top:10px"><div><label>Amount (Rs.)</label><input id="rtA" type="number" inputmode="numeric" value="40000" onchange="rentSave()"></div><div><label>Day of month (1-28)</label><input id="rtD" type="number" inputmode="numeric" value="10" min="1" max="28" onchange="rentSave()"></div></div><div class="sm" id="rtS" style="margin-top:8px"></div><div class="sm" style="margin-top:4px">Added when the app is opened on or after that day. Not added while the app is closed.</div></div>
+<div class="c"><div class="ct">Invoice prefix</div><div class="g2"><div><input id="ipx" maxlength="6" placeholder="INV" onchange="ipxSave()"></div></div><div class="sm" style="margin-top:8px">Receipts are numbered like <b>INV-261221-03</b> (prefix, date, number of the day).</div></div>
 <div class="c"><div class="ct">Theme</div><div class="row"><button class="btn b2" onclick="theme('auto')">Auto</button><button class="btn b2" onclick="theme('light')"><i data-i="sun"></i> Light</button><button class="btn b2" onclick="theme('dark')"><i data-i="moon"></i> Dark</button></div></div>
 <div class="c"><div class="ct">Import old data (Backup JSON)</div><div class="sub" style="margin:0 0 10px">Choose a Backup (JSON) file from the old page or paste its text.</div><input type="file" accept=".json,application/json" onchange="impF(this.files[0])"><textarea id="imt" rows="4" placeholder="Or paste JSON here" style="margin-top:10px"></textarea><button class="btn b2" style="margin-top:10px" onclick="impGo()"><i data-i="upload"></i> Import</button><div class="err" id="ime"></div></div>
 <div class="c" id="xo" style="display:none"><div class="ct">Copy &amp; paste into a file</div><textarea id="xt" rows="8" readonly onfocus="this.select()"></textarea></div>
@@ -227,7 +233,7 @@ body.local .lo{display:none!important}
 
 <section class="pg" id="p-rcpt">
 <div class="np ph"><div><h1>Receipt</h1><div class="sub">Receipt type chunein, phir Print karein</div></div>
-<div class="row"><div class="tabs" id="rsel" style="margin:0"><button data-r="0" class="on" onclick="rsel(0)">Normal receipt</button><button data-r="1" onclick="rsel(1)">Paid receipt</button></div><button class="btn" onclick="window.print()"><i data-i="print"></i> Print</button><button class="btn bg" onclick="wa()"><i data-i="chat"></i> WhatsApp</button><button class="btn b2" onclick="rcDl()"><i data-i="receipt"></i> Download PNG</button><button class="btn b2" onclick="rcShare()"><i data-i="upload"></i> Share</button><button class="btn b2" onclick="go('new')"><i data-i="plus"></i> New entry</button><button class="btn b2" onclick="go('carpet')"><i data-i="layers"></i> Carpets</button></div></div>
+<div class="row"><div class="tabs" id="rsel" style="margin:0"><button data-r="0" class="on" onclick="rsel(0)">Normal receipt</button><button data-r="1" onclick="rsel(1)">Paid receipt</button></div><button class="btn" onclick="window.print()"><i data-i="print"></i> Print</button><button class="btn b2" onclick="thermalPrint()"><i data-i="print"></i> Thermal print</button><button class="btn bg" onclick="wa()"><i data-i="chat"></i> WhatsApp</button><button class="btn b2" onclick="rcDl()"><i data-i="receipt"></i> Download PNG</button><button class="btn b2" onclick="rcShare()"><i data-i="upload"></i> Share</button><button class="btn b2" onclick="go('new')"><i data-i="plus"></i> New entry</button><button class="btn b2" onclick="go('carpet')"><i data-i="layers"></i> Carpets</button></div></div>
 <div class="rc" id="rc"></div>
 </section>
 </main>
@@ -235,7 +241,8 @@ body.local .lo{display:none!important}
 <div class="ov" id="mo" onclick="more(false)" style="z-index:30"></div>
 <div class="sheet" id="ms"></div>
 <div id="tw"></div>
-<div class="ov" id="dcm"><div class="c" style="max-width:380px;margin:0;width:100%;max-height:92vh;overflow:auto"><div style="font-size:16px;font-weight:700;margin-bottom:10px">Close day</div><label>Date</label><input type="date" id="dcd" onchange="dcRender()"><div id="dcb" style="margin:12px 0"></div><label>Cash counted in hand (optional)</label><input id="dcc" type="number" inputmode="decimal" min="0" oninput="dcRender()"><div class="err" id="dce"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn b2" onclick="dcHide()">Cancel</button><button class="btn" onclick="dcSave()">Close day</button></div></div></div>
+<div class="ov" id="ocm"><div class="c" style="max-width:340px;margin:0;width:100%"><div style="font-size:16px;font-weight:700;margin-bottom:10px">Opening cash</div><div class="sm" style="margin-bottom:8px">How much cash was in the drawer at the start of today?</div><input id="oci" type="number" inputmode="decimal" min="0"><div class="err" id="oce"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn b2" onclick="$('ocm').style.display='none'">Cancel</button><button class="btn" onclick="ocSave()">Save</button></div></div></div>
+<div class="ov" id="dcm"><div class="c" style="max-width:380px;margin:0;width:100%;max-height:92vh;overflow:auto"><div style="font-size:16px;font-weight:700;margin-bottom:10px">Close day</div><label>Date</label><input type="date" id="dcd" onchange="dcRender()"><div id="dcb" style="margin:12px 0"></div><label>Opening cash (cash in the drawer at the start)</label><input id="dco" type="number" inputmode="decimal" min="0" oninput="dcRender()"><label style="margin-top:10px">Cash counted in hand (optional)</label><input id="dcc" type="number" inputmode="decimal" min="0" oninput="dcRender()"><div class="err" id="dce"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn b2" onclick="dcHide()">Cancel</button><button class="btn" onclick="dcSave()">Close day</button></div></div></div>
 <div class="ov" id="cb"><div class="c" style="max-width:340px;margin:0;width:100%"><div id="cm" style="font-size:15px;font-weight:600;margin-bottom:16px"></div><div id="cpa" style="display:none;margin-bottom:14px"><label>Amount received (Rs.)</label><input id="cpai" type="number" inputmode="decimal" min="0"></div><div id="cpw" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px"><button class="opt on" id="cp-cash" onclick="cpm('cash')">Cash</button><button class="opt" id="cp-wallet" onclick="cpm('wallet')">JazzCash / EasyPaisa</button><button class="opt" id="cp-bank" onclick="cpm('bank')">Bank Account</button></div><div class="row" style="justify-content:flex-end"><button class="btn b2" onclick="cy(false)">Cancel</button><button class="btn bd" onclick="cy(true)">Haan, karein</button></div></div></div>
 <div id="lgn"><div class="lbox"><div class="ltop"><img id="lg3" alt=""><h1>Bismillah Service Station</h1><p>Car · Bike · Carpet management</p></div><div class="lbody"><label>Username</label><input id="lu" autocomplete="username" autocapitalize="none" autocorrect="off"><label style="margin-top:12px">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div class="err" id="le"></div><button class="btn lg" id="lb" style="margin-top:16px" onclick="login()">Login</button></div></div></div>
 <script>
@@ -290,7 +297,7 @@ document.querySelectorAll('.thl').forEach(e=>e.textContent=themeLabel());
 const dk=t=='dark'||(t=='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches),m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#0b1220':'#0b5ea8'}
 try{TH=localStorage.getItem('cw_theme')||'auto'}catch(e){}
 
-const SINGLE=new Set(['cw_s2','cw_pv']),KINDS=['cw_e','cw_c','cw_x','cw_emp','cw_s2','cw_pv','cw_dc'];
+const SINGLE=new Set(['cw_s2','cw_pv']),KINDS=['cw_e','cw_c','cw_x','cw_emp','cw_s2','cw_pv','cw_dc','cw_bin','cw_oc'];
 let SB=null,UID=null,CACHE={},SNAP={},PQ=[],FL=false;
 function ld(k,d){return CACHE[k]!==undefined?CACHE[k]:d}
 function snap(k,v){SNAP[k]=SINGLE.has(k)?JSON.stringify(v):new Map((v||[]).map(x=>[String(x.id),JSON.stringify(x)]))}
@@ -329,7 +336,7 @@ const hm=d=>d.toTimeString().slice(0,5);
 const tm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');if(!m)return t||'';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m[2]+' '+ap};
 const dd=(d,t)=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'})+(t?', '+tm(t):'');
 function more(s){const on=s===undefined?!$('ms').classList.contains('on'):s;$('ms').classList.toggle('on',on);$('mo').style.display=on?'flex':'none'}
-function go(id){if(id==='rec'&&!S().sr)id='today';document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+function go(id){if(id==='rec'&&S().sr===false)id='today';document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
 const mo=['rec','exp','set'].includes(id);
 document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===id||(b.dataset.n==='more'&&mo)));
 more(false);
@@ -462,32 +469,91 @@ function scanBtn(){if(isNative()){nativeScan();return}if(window.claude&&claude.u
 
 
 
+
+
+/* ---- Thermal printer (ESC/POS raster) ---- */
+const prCfg=()=>{let s={};try{s=JSON.parse(localStorage.getItem('cw_pr')||'{}')}catch(e){}return Object.assign({m:isNative()?'rawbt':(navigator.bluetooth?'ble':'share'),w:58},s)};
+function prSave(){try{localStorage.setItem('cw_pr',JSON.stringify({m:$('prm').value,w:+$('prw').value}))}catch(e){}}
+function rPr(){const c=prCfg();if($('prm')){$('prm').value=c.m;$('prw').value=String(c.w)}}
+function escposRaster(cv){const w=cv.width,h=cv.height,bw=Math.ceil(w/8),g=cv.getContext('2d').getImageData(0,0,w,h).data,o=[0x1B,0x40,0x1B,0x61,0x01];
+for(let y0=0;y0<h;y0+=128){const bh=Math.min(128,h-y0);o.push(0x1D,0x76,0x30,0x00,bw&255,bw>>8,bh&255,bh>>8);for(let y=0;y<bh;y++)for(let bx=0;bx<bw;bx++){let v=0;for(let k=0;k<8;k++){const x=bx*8+k;let bit=0;if(x<w){const i=((y0+y)*w+x)*4;bit=(g[i+3]>0&&(g[i]*.299+g[i+1]*.587+g[i+2]*.114)<175)?1:0}v=(v<<1)|bit}o.push(v)}}
+o.push(0x0A,0x0A,0x0A,0x1D,0x56,0x42,0x00);return Uint8Array.from(o)}
+function rawbtUrl(by){let s='';for(let i=0;i<by.length;i+=8000)s+=String.fromCharCode.apply(null,by.subarray(i,i+8000));return 'rawbt:base64,'+btoa(s)}
+function rawbtGo(u){location.href=u}
+async function bleSend(by){if(!navigator.bluetooth)throw new Error('This browser cannot print over Bluetooth. Use Chrome, or choose RawBT / Share in Settings.');
+const SV=['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000ffe0-0000-1000-8000-00805f9b34fb','0000fee7-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb'];
+const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV}),srv=await dev.gatt.connect();let ch=null;
+for(const s of await srv.getPrimaryServices()){for(const c of await s.getCharacteristics()){if(c.properties.write||c.properties.writeWithoutResponse){ch=c;break}}if(ch)break}
+if(!ch)throw new Error('No writable printer channel found on this device');
+for(let i=0;i<by.length;i+=100){const p=by.slice(i,i+100);if(ch.properties.writeWithoutResponse)await ch.writeValueWithoutResponse(p);else await ch.writeValue(p);await new Promise(r=>setTimeout(r,25))}
+try{dev.gatt.disconnect()}catch(e){}}
+async function prPrint(cvf){const c=prCfg();try{if(c.m==='share'){const bl=await new Promise((ok,no)=>cvf().then(cv=>cv.toBlob(x=>x?ok(x):no(),'image/png'),no));
+if(isNative()&&(Capacitor.Plugins||{}).Filesystem){await rcNative(bl,true,'receipt.png');return}const f=new File([bl],'receipt.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}toast('Sharing is not available here. Choose RawBT or Bluetooth.',1);return}
+const cv=await cvf(),by=escposRaster(cv);if(c.m==='rawbt'){rawbtGo(rawbtUrl(by));toast('Opening RawBT… (install the free RawBT app if nothing opens)');return}
+await bleSend(by);toast('Sent to printer')}catch(e){const m=String((e&&e.message)||e||'');toast(/cancel|chosen|User/i.test(m)?'Printing cancelled':'Print failed: '+m.slice(0,80),1)}}
+function thermalPrint(){const c=prCfg();prPrint(()=>rcCanvas(c.w==80?576:384))}
+function thermalTest(){const c=prCfg(),TW=c.w==80?576:384,s=S();prPrint(()=>{const cv=document.createElement('canvas');cv.width=TW;cv.height=210;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,TW,210);g.fillStyle='#000';g.textAlign='center';g.font='700 24px system-ui,Arial';g.fillText(s.name||'Test',TW/2,50);g.font='16px system-ui,Arial';g.fillText('Printer test OK',TW/2,86);g.fillText(c.w+' mm paper · '+TW+' dots',TW/2,112);g.fillText(new Date().toLocaleString('en-GB'),TW/2,138);g.fillRect(10,160,TW-20,4);g.fillRect(10,176,TW-20,2);return Promise.resolve(cv)})}
+
+
+/* ---- Monthly rent (auto expense) ---- */
+const rentCfg=()=>Object.assign({on:false,amt:40000,day:10,done:[]},S().rent||{});
+function rentSave(){const s=ld('cw_s2',{}),c=rentCfg(),on=$('rtOn').checked,amt=Math.round(parseFloat($('rtA').value)||0),day=Math.min(28,Math.max(1,parseInt($('rtD').value)||10));
+if(on&&amt<=0){toast('Rent amount likhein',1);$('rtOn').checked=false;return}
+const was=c.on;s.rent={on,amt,day,done:c.done||[]};if(on&&!was){const n=new Date(),ym=D(n).slice(0,7);if(n.getDate()>=day){s.rent.done=s.rent.done.concat([ym])}}
+sv('cw_s2',s);toast(on?'Rent auto-add on':'Rent auto-add off');rentRun();rRent()}
+function rRent(){if(!$('rtOn'))return;const c=rentCfg();$('rtOn').checked=!!c.on;$('rtA').value=c.amt;$('rtD').value=c.day;const l=X().filter(x=>x.rentAuto).map(x=>x.date).sort().slice(-1)[0];$('rtS').textContent=c.on?('Every month on day '+c.day+' Rs. '+Number(c.amt).toLocaleString('en-US')+' is added to Expenses as "Rent"'+(l?' · last added: '+l:'')+'.'):'Off.'}
+function rentRun(){const c=rentCfg();if(!c.on||!c.amt)return;const n=new Date(),today=D(n),ym0=today.slice(0,7);const s=ld('cw_s2',{});let ch=false,xs=X().slice(),done=(c.done||[]).slice();
+const d0=String(c.day).padStart(2,'0'),due=ym0+'-'+d0;
+if(due<=today&&!done.includes(ym0)){const id='rent-'+ym0;if(!xs.some(x=>x.id===id)){xs.push({id,sec:'other',cat:'Rent',date:due,time:'09:00',desc:'Service station rent',amt:Number(c.amt),rentAuto:1});ch=true}done.push(ym0);s.rent=Object.assign({},c,{done:done.slice(-24)});sv('cw_s2',s);if(ch){sv('cw_x',xs);toast('Rent added: '+R(c.amt))}}}
+
+/* ---- Invoice numbers ---- */
+function nextInv(d){const p=(S().ip||'INV').replace(/[^A-Za-z0-9]/g,'').slice(0,6).toUpperCase()||'INV',pre=p+'-'+String(d).replace(/-/g,'').slice(2)+'-';let mx=0;E().concat(C()).forEach(x=>{if(x.inv&&x.inv.startsWith(pre)){const n=parseInt(x.inv.slice(pre.length));if(n>mx)mx=n}});return pre+String(mx+1).padStart(2,'0')}
+function invFill(){let ch=false;const ea=E(),ca=C(),all=ea.map(x=>[x,'e']).concat(ca.map(x=>[x,'c'])).filter(p=>!p[0].inv).sort((p,q)=>(p[0].date+(p[0].time||'')+p[0].id).localeCompare(q[0].date+(q[0].time||'')+q[0].id));
+if(!all.length)return;const pfx=(S().ip||'INV').replace(/[^A-Za-z0-9]/g,'').slice(0,6)||'INV',cnt={};ea.concat(ca).forEach(x=>{if(x.inv){const m=x.inv.match(/^(.*)-(\d{6})-(\d+)$/);if(m){const k=m[2];cnt[k]=Math.max(cnt[k]||0,+m[3])}}});
+all.forEach(([x])=>{const k=x.date.replace(/-/g,'').slice(2);cnt[k]=(cnt[k]||0)+1;x.inv=pfx+'-'+k+'-'+String(cnt[k]).padStart(2,'0');ch=true});if(ch){sv('cw_e',ea);sv('cw_c',ca)}}
+
+/* ---- Recycle bin ---- */
+const BIN=()=>ld('cw_bin',[]),BINK={e:'cw_e',c:'cw_c',x:'cw_x'};
+function toBin(kind,rec){if(!rec)return;const l=BIN().slice();l.push({id:'b'+Date.now()+Math.floor(Math.random()*9999),kind,at:Date.now(),rec:JSON.parse(JSON.stringify(rec))});sv('cw_bin',l)}
+function binPurge(){const l=BIN(),k=l.filter(x=>Date.now()-x.at<30*864e5);if(k.length!==l.length)sv('cw_bin',k)}
+function binLbl(it){const r=it.rec||{};if(it.kind=='e')return (r.v=='car'?'Car ':'Bike ')+esc(r.plate||r.model||'')+' · '+R(r.total)+(r.cust?' · '+esc(r.cust):'');if(it.kind=='c')return 'Carpet '+esc(r.name||'')+' · '+R(r.total);return 'Expense '+esc(r.cat||r.emp||'')+' · '+R(Math.abs(r.amt||0))}
+function rBin(){const el=$('bin');if(!el)return;const l=BIN().slice().reverse();el.innerHTML=l.length?l.map(it=>`<div class="row" style="align-items:center;justify-content:space-between;gap:8px;margin:8px 0"><div style="min-width:0"><div>${binLbl(it)}</div><div class="sm">${esc(it.rec.date||'')} · deleted ${esc(new Date(it.at).toLocaleDateString('en-GB'))} ${esc(new Date(it.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))}</div></div><div class="row"><button class="btn" onclick="binRestore('${it.id}')">Restore</button><button class="btn bd" onclick="binKill('${it.id}')">Delete forever</button></div></div>`).join('')+'<div class="row" style="margin-top:10px"><button class="btn bd" onclick="binEmpty()">Empty bin</button></div>':'<div class="sm">The bin is empty. Deleted entries stay here for 30 days.</div>'}
+function binRestore(id){const l=BIN(),it=l.find(x=>x.id===id);if(!it)return;const k=BINK[it.kind],rec={...it.rec};delete rec.u;const cur=ld(k,[]);if(cur.some(x=>String(x.id)===String(rec.id))){toast('This item already exists',1)}else{cur.push(rec);sv(k,cur);toast('Restored')}sv('cw_bin',l.filter(x=>x.id!==id));rBin()}
+function binKill(id){ask('Delete this permanently?',()=>{sv('cw_bin',BIN().filter(x=>x.id!==id));rBin()})}
+function binEmpty(){ask('Permanently delete everything in the bin?',()=>{sv('cw_bin',[]);rBin()})}
 /* ---- Roles / PIN lock, Day close, Staff attendance ---- */
 const PINK='cw_pin';
-function applyRec(){document.body.classList.toggle('norec',!S().sr)}
+function applyRec(){document.body.classList.toggle('norec',S().sr===false)}
 function recToggle(on){const s=ld('cw_s2',{});s.sr=!!on;sv('cw_s2',s);applyRec();if(!on&&document.querySelector('.pg.on').id==='p-rec')go('today');toast(on?'Records page is now shown in the menu':'Records page is hidden')}
-function rPin(){const r=$('srec');if(r)r.checked=!!S().sr}
-function pinInit(){try{localStorage.removeItem(PINK)}catch(e){}applyRec()}
+function ipxSave(){const s=ld('cw_s2',{});s.ip=($('ipx').value||'INV').replace(/[^A-Za-z0-9]/g,'').slice(0,6).toUpperCase()||'INV';sv('cw_s2',s);toast('Prefix saved')}
+function rPin(){const r=$('srec');if(r)r.checked=S().sr!==false;if($('ipx'))$('ipx').value=S().ip||'INV';rBin();rPr();rRent()}
+function pinInit(){try{localStorage.removeItem(PINK)}catch(e){}applyRec();try{binPurge();invFill();rentRun()}catch(e){}}
 const DCL=()=>ld('cw_dc',[]),dcOf=d=>DCL().find(x=>x.date===d),tsOf=(d,t)=>{const v=Date.parse(d+'T'+(t||'00:00')+':00');return isNaN(v)?0:v};
 const lockedR=r=>{const c=dcOf(r.date);return !!(c&&tsOf(r.date,r.time)<=c.t)};
 const lockMsg=()=>toast('This day is closed. The Owner can reopen it.',1);
 function paysOn(d){const o=[],add=x=>{const ph=x.ph&&x.ph.length?x.ph:(isP(x)?[{a:x.total,d:String(x.paidAt||x.date).slice(0,10),m:x.pay}]:[]);ph.forEach(p=>{if(p.d===d)o.push({a:Number(p.a)||0,m:p.m||''})})};E().forEach(add);C().forEach(add);return o}
-function dcSum(d){const en=E().filter(e=>e.date===d),cp=C().filter(c=>c.date===d),all=en.concat(cp),py=paysOn(d),ex=X().filter(x=>x.date===d).reduce((q,x)=>q+Number(x.amt),0),inc=all.reduce((s,x)=>s+x.total,0),cash=py.filter(p=>!p.m||p.m==='cash').reduce((s,p)=>s+p.a,0);
-return{cars:en.filter(e=>e.v=='car').length,bikes:en.filter(e=>e.v!='car').length,cp:cp.length,inc,rcv:py.reduce((s,p)=>s+p.a,0),bal:all.reduce((s,x)=>s+bal(x),0),ex,profit:inc-ex,cash,exp:cash-ex}}
-function dcOpen(){$('dcd').value=D();$('dcc').value='';$('dce').textContent='';dcRender();$('dcm').style.display='flex'}
+const OCL=()=>ld('cw_oc',[]),ocOf=d=>(OCL().find(x=>x.date===d)||{}).amt;
+function prevCc(d){const p=DCL().filter(x=>x.date<d).sort((x,y)=>y.date.localeCompare(x.date))[0];return p?(p.cc!=null?p.cc:(p.counted!=null?p.counted:p.exp||0)):0}
+const openCash=d=>{const o=ocOf(d);return o!=null?o:prevCc(d)};
+function ocSet(d,amt){const l=OCL().filter(x=>x.date!==d);l.push({id:d,date:d,amt:Math.round(amt)});sv('cw_oc',l)}
+function dcSum(d,open){const en=E().filter(e=>e.date===d),cp=C().filter(c=>c.date===d),all=en.concat(cp),py=paysOn(d),ex=X().filter(x=>x.date===d).reduce((q,x)=>q+Number(x.amt),0),inc=all.reduce((s,x)=>s+x.total,0),cash=py.filter(p=>!p.m||p.m==='cash').reduce((s,p)=>s+p.a,0);
+const op=open==null?openCash(d):open;return{open:op,cars:en.filter(e=>e.v=='car').length,bikes:en.filter(e=>e.v!='car').length,cp:cp.length,inc,rcv:py.reduce((s,p)=>s+p.a,0),bal:all.reduce((s,x)=>s+bal(x),0),ex,profit:inc-ex,cash,exp:op+cash-ex}}
+function dcOpen(){$('dcd').value=D();$('dco').value=openCash(D());$('dcc').value='';$('dce').textContent='';dcRender();$('dcm').style.display='flex'}
 function dcHide(){$('dcm').style.display='none'}
-function dcRender(){const d=$('dcd').value||D(),s=dcSum(d),c=parseFloat($('dcc').value),r=(l,v,x)=>`<div class="dcr"><span>${l}</span><b${x?' style="color:'+x+'"':''}>${v}</b></div>`;
+function dcRender(){const d=$('dcd').value||D(),ov=parseFloat($('dco').value),s=dcSum(d,isNaN(ov)?null:ov),c=parseFloat($('dcc').value),r=(l,v,x)=>`<div class="dcr"><span>${l}</span><b${x?' style="color:'+x+'"':''}>${v}</b></div>`;
 let h=r('Entries',s.cars+' cars · '+s.bikes+' bikes')+r('Carpets',s.cp)+r('Income (billed)',R(s.inc))+r('Received on this day',R(s.rcv))+r('Unpaid balance (these entries)',R(s.bal),s.bal?'var(--bad)':'');
 h+=r('Expenses',R(s.ex))+r('Profit',R(s.profit));
-h+=r('Expected cash in hand',R(s.exp))+'<div class="sm">Cash received (and payments with no method chosen) minus the day’s expenses.</div>';
+h+=r('Opening cash',R(s.open))+r('Expected cash in hand',R(s.exp))+'<div class="sm">Opening cash + cash received (payments with no method count as cash) − the day’s expenses.</div>';
 if(!isNaN(c)){const df=c-s.exp;h+=r('Difference',df===0?'Matches ✓':(df<0?'Short '+R(-df):'Extra '+R(df)),df===0?'var(--ok)':'var(--bad)')}
 if(dcOf(d))h+='<div class="sm" style="margin-top:8px;color:var(--warn)">This day was already closed. Closing again will replace the earlier summary.</div>';$('dcb').innerHTML=h}
-function dcSave(){const d=$('dcd').value||D();if(d>D()){$('dce').textContent='Future dates cannot be closed.';return}const s=dcSum(d),c=parseFloat($('dcc').value),n=new Date();
-const rec={id:d,date:d,t:Date.now(),tm:hm(n),by:'o',...s,counted:isNaN(c)?null:c,diff:isNaN(c)?null:c-s.exp};const l=DCL().filter(x=>x.date!==d);l.push(rec);l.sort((x,y)=>x.date.localeCompare(y.date));sv('cw_dc',l);dcHide();toast('Day closed');rDc();rDch()}
+function dcSave(){const d=$('dcd').value||D();if(d>D()){$('dce').textContent='Future dates cannot be closed.';return}const ov=parseFloat($('dco').value),s=dcSum(d,isNaN(ov)?null:ov),c=parseFloat($('dcc').value),n=new Date();ocSet(d,s.open);
+const rec={id:d,date:d,t:Date.now(),tm:hm(n),by:'o',...s,counted:isNaN(c)?null:c,diff:isNaN(c)?null:c-s.exp,cc:isNaN(c)?s.exp:c};const l=DCL().filter(x=>x.date!==d);l.push(rec);l.sort((x,y)=>x.date.localeCompare(y.date));sv('cw_dc',l);dcHide();toast('Day closed');rDc();rDch()}
 function dcReopen(d){ask('Reopen '+d+'? Its entries can be edited and deleted again.',()=>{sv('cw_dc',DCL().filter(x=>x.date!==d));toast('Day reopened');rDc();rDch()})}
-function rDc(){const e=$('dcwT');if(!e)return;const t=D(),c=dcOf(t);
-e.innerHTML=c?`<div class="c row" style="align-items:center;justify-content:space-between;margin-bottom:12px"><div class="sm"><b style="color:var(--ok)">✅ Day closed at ${esc(tm(c.tm))}</b><br>Income ${R(c.inc)}${c.diff==null?'':' · Cash '+(c.diff===0?'matches':(c.diff<0?'short '+R(-c.diff):'extra '+R(c.diff)))}</div><div class="row"><button class="btn b2" onclick="dcOpen()">Close again</button><button class="btn bd own" onclick="dcReopen('${t}')">Reopen</button></div></div>`:`<div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn b2" onclick="dcOpen()">${ic('check',16)} Close day</button></div>`}
-function rDch(){const e=$('dch');if(!e)return;const l=DCL().slice().reverse().slice(0,40);e.innerHTML=l.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Closed</th><th>Entries</th><th>Income</th><th>Received</th><th>Unpaid</th><th>Expenses</th><th>Profit</th><th>Cash</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td>${c.date}</td><td>${esc(tm(c.tm))}${c.by=='m'?' (Mgr)':''}</td><td>${c.cars+c.bikes}${c.cp?' +'+c.cp+' carpet':''}</td><td>${R(c.inc)}</td><td>${R(c.rcv)}</td><td>${R(c.bal)}</td><td>${R(c.ex)}</td><td>${R(c.profit)}</td><td>${c.diff==null?'-':(c.diff===0?'✓':(c.diff<0?'Short '+R(-c.diff):'Extra '+R(c.diff)))}</td><td><button class="btn b2" onclick="dcReopen('${c.date}')">Reopen</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="sm">No days closed yet. Use “Close day” on the Today page.</div>'}
+function ocOpen(){$('oci').value=openCash(D());$('ocm').style.display='flex'}
+function ocSave(){const v=parseFloat($('oci').value);if(isNaN(v)||v<0){$('oce').textContent='Enter the cash amount.';return}$('oce').textContent='';ocSet(D(),v);$('ocm').style.display='none';toast('Opening cash saved');rDc()}
+function rDc(){const e=$('dcwT');if(!e)return;const t=D(),c=dcOf(t),oc=`<div class="sm">Opening cash: <b>${R(openCash(t))}</b> <button class="btn b2" style="padding:4px 10px" onclick="ocOpen()">${ocOf(t)==null?'Set':'Change'}</button></div>`;
+e.innerHTML=`<div class="c row" style="align-items:center;justify-content:space-between;margin-bottom:12px">${oc}`+(c?`<div class="sm"><b style="color:var(--ok)">✅ Day closed at ${esc(tm(c.tm))}</b><br>Income ${R(c.inc)}${c.diff==null?'':' · Cash '+(c.diff===0?'matches':(c.diff<0?'short '+R(-c.diff):'extra '+R(c.diff)))}</div><div class="row"><button class="btn b2" onclick="dcOpen()">Close again</button><button class="btn bd" onclick="dcReopen('${t}')">Reopen</button></div>`:`<div class="row"><button class="btn b2" onclick="dcOpen()">${ic('check',16)} Close day</button></div>`)+`</div>`}
+function rDch(){const e=$('dch');if(!e)return;const l=DCL().slice().reverse().slice(0,40);e.innerHTML=l.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Closed</th><th>Entries</th><th>Income</th><th>Received</th><th>Unpaid</th><th>Expenses</th><th>Profit</th><th>Opening</th><th>Cash</th><th></th></tr></thead><tbody>${l.map(c=>`<tr><td>${c.date}</td><td>${esc(tm(c.tm))}${c.by=='m'?' (Mgr)':''}</td><td>${c.cars+c.bikes}${c.cp?' +'+c.cp+' carpet':''}</td><td>${R(c.inc)}</td><td>${R(c.rcv)}</td><td>${R(c.bal)}</td><td>${R(c.ex)}</td><td>${R(c.profit)}</td><td>${R(c.open||0)}</td><td>${c.diff==null?'-':(c.diff===0?'✓':(c.diff<0?'Short '+R(-c.diff):'Extra '+R(c.diff)))}</td><td><button class="btn b2" onclick="dcReopen('${c.date}')">Reopen</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="sm">No days closed yet. Use “Close day” on the Today page.</div>'}
 
 function advRows(){return X().filter(x=>(x.sec||'')==='employee'&&(x.adv||x.rep))}
 function rAdl(){const el=$('adl');if(!el)return;const rows=advRows(),names=[...new Set(EM().map(m=>m.name).concat(rows.map(x=>x.emp)))].filter(n=>rows.some(x=>x.emp===n));
@@ -496,7 +562,7 @@ el.innerHTML=names.map(n=>{const l=rows.filter(x=>x.emp===n).sort((p,q)=>(p.date
 return `<div class="c" style="margin:10px 0"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(n)}</b><b style="color:${out>0?'var(--bad)':'var(--ok)'}">${out>0?'Outstanding '+R(out):out<0?'Paid back extra '+R(-out):'Settled ✓'}</b></div><div class="tw"><table><thead><tr><th>Date</th><th></th><th>Amount</th><th>Balance</th></tr></thead><tbody>${l.map(x=>{run+=x.rep?-Math.abs(x.amt):Math.abs(x.amt);return `<tr><td>${esc(dd(x.date,x.time))}</td><td>${x.rep?'<span style="color:var(--ok)">Repaid</span>':'<span style="color:var(--bad)">Advance taken</span>'}</td><td>${R(Math.abs(x.amt))}</td><td>${R(run)}</td></tr>`}).join('')}</tbody></table></div></div>`}).join('')}
 
 /* ---- do-tarfa sync: har record par 'u' (last change time), tombstones, pull/merge ---- */
-const SUK='cw_su',SKEYS=['cw_e','cw_c','cw_x','cw_emp','cw_s2','cw_dc'];
+const SUK='cw_su',SKEYS=['cw_e','cw_c','cw_x','cw_emp','cw_s2','cw_dc','cw_bin','cw_oc'];
 let SUC=null;
 const suGet=()=>{if(!SUC){try{SUC=JSON.parse(localStorage.getItem(SUK)||'{}')}catch(e){SUC={}}SUC.uh=SUC.uh||{};SUC.pu=SUC.pu||{};SUC.ts=SUC.ts||[];SUC.ps=SUC.ps||0}return SUC};
 const suPut=()=>{try{localStorage.setItem(SUK,JSON.stringify(SUC))}catch(e){}};
@@ -506,7 +572,7 @@ function suStamp(k,v){if(SKEYS.indexOf(k)<0||!v)return;const su=suGet(),uh=su.uh
 if(k==='cw_s2'){const h=hNoU(v),o=uh.s;if(!o){if(!v.u)v.u=Object.keys(v).length?now:0}else if(o[0]!==h)v.u=now;else if(!v.u)v.u=o[1];uh.s=[h,v.u||0];suPut();return}
 const seen={};v.forEach(r=>{if(!r||r.id==null)return;const id=String(r.id);seen[id]=1;const h=hNoU(r),o=uh[id];
 if(!o){if(!r.u)r.u=leg?legU(r):now}else if(o[0]!==h)r.u=now;else if(!r.u)r.u=o[1];uh[id]=[h,r.u]});
-for(const id in uh)if(!seen[id]){su.ts.push({k,id,u:now});delete uh[id]}suPut()}
+for(const id in uh)if(!seen[id]){su.ts.push({k,id,u:now});delete uh[id]}su.ts=su.ts.filter(t=>!(t.k===k&&seen[t.id]));suPut()}
 function gsInitStamp(){SKEYS.forEach(k=>{const v=ld(k,k==='cw_s2'?{}:[]);sv(k,v)})}
 function gsRecs(){const su=suGet(),out=[],pu=k=>su.pu[k]||(su.pu[k]={});
 SKEYS.forEach(k=>{const v=ld(k,k==='cw_s2'?{}:[]);if(k==='cw_s2'){if(v.u&&pu(k).s!==v.u)out.push({t:k,id:'s',u:v.u,json:JSON.stringify(v)});return}
@@ -536,24 +602,25 @@ const gsSnapPut=s=>{try{localStorage.setItem(GSH,JSON.stringify(s))}catch(e){}};
 const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)+':'+s.length};
 const stt=e=>isP(e)?'Paid':(e.rcv||0)>0?'Part paid':'Unpaid';
 function gsTables(){const T={Entries:{},Carpets:{},Expenses:{},Payments:{},Daily:{},DayClose:{}};
-E().forEach(e=>{T.Entries[e.id]=[String(e.id),e.date,tm(e.time),e.v=='car'?'Car':'Bike',e.plate||'',e.model||'',e.cust||'',e.phone||'',(grpOf(e)||{}).name||'',e.items.map(i=>sn(i[0])+' Rs. '+i[1]).join(', '),e.total,recv(e),bal(e),stt(e),isP(e)||(e.rcv||0)>0?pn(e.pay):'',e.note||'',e.paidAt||''];
+E().forEach(e=>{T.Entries[e.id]=[String(e.id),e.date,tm(e.time),e.v=='car'?'Car':'Bike',e.plate||'',e.model||'',e.cust||'',e.phone||'',(grpOf(e)||{}).name||'',e.items.map(i=>sn(i[0])+' Rs. '+i[1]).join(', '),e.total,recv(e),bal(e),stt(e),isP(e)||(e.rcv||0)>0?pn(e.pay):'',e.note||'',e.paidAt||'',e.inv||''];
 const ph=e.ph&&e.ph.length?e.ph:(isP(e)?[{a:e.total,d:(e.paidAt||e.date).slice(0,10),t:(e.paidAt||'').slice(11)||e.time,m:e.pay}]:[]);ph.forEach((p,i)=>{T.Payments[e.id+'#'+i]=[e.id+'#'+i,p.d,tm(p.t),'Vehicle',(e.plate||e.model||'')+(e.cust?' / '+e.cust:''),p.a,pn(p.m)]})});
-C().forEach(c=>{T.Carpets[c.id]=[String(c.id),c.date,tm(c.time),c.name||'',c.phone||'',(c.rows||[]).map(r=>r[0]+'x'+r[1]+' ft x'+r[2]).join(', '),Math.round((c.area||0)*100)/100,c.rate,c.total,recv(c),bal(c),stt(c)];
+C().forEach(c=>{T.Carpets[c.id]=[String(c.id),c.date,tm(c.time),c.name||'',c.phone||'',(c.rows||[]).map(r=>r[0]+'x'+r[1]+' ft x'+r[2]).join(', '),Math.round((c.area||0)*100)/100,c.rate,c.total,recv(c),bal(c),stt(c),c.inv||''];
 const ph=c.ph&&c.ph.length?c.ph:(isP(c)?[{a:c.total,d:(c.paidAt||c.date).slice(0,10),t:(c.paidAt||'').slice(11)||c.time,m:c.pay}]:[]);ph.forEach((p,i)=>{T.Payments[c.id+'#c'+i]=[c.id+'#c'+i,p.d,tm(p.t),'Carpet',c.name||'',p.a,pn(p.m)]})});
 {const D0={},g=d=>D0[d]||(D0[d]={n:0,c:0,b:0,cp:0,inc:0,rc:0,bl:0,ex:0});E().forEach(e=>{const d=g(e.date);d.n++;e.v=='car'?d.c++:d.b++;d.inc+=e.total;d.rc+=recv(e);d.bl+=bal(e)});C().forEach(c=>{const d=g(c.date);d.cp++;d.inc+=c.total;d.rc+=recv(c);d.bl+=bal(c)});X().forEach(x=>{g(x.date).ex+=Number(x.amt)||0});
 Object.keys(D0).sort().forEach(k=>{const d=D0[k];T.Daily[k]=[k,d.n,d.c,d.b,d.cp,d.inc,d.rc,d.bl,d.ex,d.inc-d.ex]})}
-DCL().forEach(c=>{T.DayClose[c.date]=[c.date,tm(c.tm),c.by=='m'?'Manager':'Owner',c.cars,c.bikes,c.cp,c.inc,c.rcv,c.bal,c.ex,c.profit,c.exp,c.counted==null?'':c.counted,c.diff==null?'':c.diff]});
+DCL().forEach(c=>{T.DayClose[c.date]=[c.date,tm(c.tm),c.by=='m'?'Manager':'Owner',c.cars,c.bikes,c.cp,c.inc,c.rcv,c.bal,c.ex,c.profit,c.exp,c.counted==null?'':c.counted,c.diff==null?'':c.diff,c.open==null?'':c.open]});
 X().forEach(x=>{T.Expenses[x.id]=[String(x.id),x.date,tm(x.time),(SEC[x.sec||'other']||[])[1]||'Other',x.cat||'',x.emp||x.sub||x.item||'',x.litres||'',x.rate||'',Number(x.amt),x.desc||'']});return T}
 function gsDiff(){const T=gsTables(),sn0=gsSnap(),d={};let n=0;for(const t in T){const old=sn0[t]||{},up=[],dl=[];for(const id in T[t]){if(old[id]!==hsh(JSON.stringify(T[t][id])))up.push(id)}for(const id in old)if(!(id in T[t]))dl.push(id);d[t]={up,dl};n+=up.length+dl.length}return{T,d,n,sn:sn0}}
 let GSB=0,GST=null;
-function gsKick(ms){const c=gsGet();if(!c.url||!c.on)return;clearTimeout(GST);GST=setTimeout(()=>gsRun(),ms||2000)}
+function gsKick(ms){gsBadge();const c=gsGet();if(!c.url||!c.on)return;clearTimeout(GST);GST=setTimeout(()=>gsRun(),ms||2000)}
 async function gsPost(c,msg){const r=await fetch(c.url,{method:'POST',body:JSON.stringify({token:c.secret,...msg})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Sheet ne jawab nahi diya');return j}
 async function gsRun(){if(GSB)return;const c=gsGet();if(!c.url||!c.on)return;if(navigator.onLine===false){gsUI();return}
 GSB=1;gsUI();try{await gsPull(c);await gsSyncRecs(c);let vErr='';const{T,d,sn}=gsDiff();for(const t in d){const cur=sn[t]||(sn[t]={});try{
 for(let i=0;i<d[t].up.length;i+=120){const ids=d[t].up.slice(i,i+120);await gsPost(c,{op:'upsert',table:t,rows:ids.map(id=>T[t][id])});ids.forEach(id=>cur[id]=hsh(JSON.stringify(T[t][id])));gsSnapPut(sn)}
 for(let i=0;i<d[t].dl.length;i+=200){const ids=d[t].dl.slice(i,i+200);await gsPost(c,{op:'delete',table:t,ids});ids.forEach(id=>delete cur[id]);gsSnapPut(sn)}}catch(e2){vErr=(vErr?vErr+' | ':'')+t+': '+String(e2.message||e2).slice(0,80)+' (update Code.gs in Apps Script and redeploy)'}}
 const c2=gsGet();c2.last=Date.now();c2.err=vErr;gsPut(c2)}catch(e){const c2=gsGet();c2.err=String(e.message||e);gsPut(c2);setTimeout(()=>gsKick(),60000)}finally{GSB=0;gsUI()}}
-function gsUI(){const el=$('gsst');if(!el)return;const c=gsGet();if(!c.url){el.innerHTML='<span class="mut">Abhi connect nahi hai.</span>';return}
+let GBT=null;function gsBadge(){clearTimeout(GBT);GBT=setTimeout(()=>{const el=$('syb');if(!el)return;const c=gsGet();if(!c.url||!c.on){el.style.display='none';return}let n=0;try{n=gsDiff().n}catch(e){}let t,k;if(navigator.onLine===false){t='Offline';k='off'}else if(GSB){t='Syncing…';k='wait'}else if(c.err&&!/update Code\.gs/.test(c.err)){t='Sync error';k='bad'}else if(n){t=n+' pending';k='wait'}else{t='Synced';k='ok'}el.style.display='flex';el.className='syb '+k;el.textContent='● '+t;el.title=c.last?'Last sync: '+new Date(c.last).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''},120)}
+function gsUI(){gsBadge();const el=$('gsst');if(!el)return;const c=gsGet();if(!c.url){el.innerHTML='<span class="mut">Abhi connect nahi hai.</span>';return}
 let n=0;try{n=gsDiff().n}catch(e){}
 el.innerHTML=(c.on?'<b style="color:var(--ok)">Connected</b>':'<b>Band hai</b>')+(GSB?' · bhej raha hai...':'')+(c.last?' · Last sync: '+new Date(c.last).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+(n?' · Baqi bhejna: '+n:(c.last?' · Sab sheet mein hai':''))+(c.err?'<div style="color:var(--bad);margin-top:6px">Error: '+esc(c.err)+'</div>':'')}
 function rGs(){const c=gsGet();$('gsu').value=c.url||'';$('gss').value=c.secret||'';gsUI()}
@@ -562,9 +629,9 @@ const c={url,secret,on:true,last:0,err:''};gsPut(c);$('gsst').textContent='Test 
 try{const j=await gsPost(c,{op:'ping'});toast('Connect ho gaya: '+(j.name||'Sheet'));gsSnapPut({});SUC=null;gsInitStamp();gsRun()}catch(e){c.on=false;c.err='Connect nahi hua: '+String(e.message||e);gsPut(c);gsUI();toast('Connect nahi hua',1)}}
 function gsAll(){const c=gsGet();if(!c.url){toast('Pehle link save karein',1);return}gsSnapPut({});gsRun();toast('Poora data dobara bheja ja raha hai')}
 function gsOff(){ask('Sheet sync band karein? Sheet mein pehle se gaya data wahin rahe ga.',()=>{gsPut({});gsSnapPut({});rGs();toast('Sync band')})}
-setInterval(()=>{if(!document.hidden)gsKick(300)},40000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsKick(500)});setTimeout(()=>{const c=gsGet();if(c.on){try{gsInitStamp()}catch(e){}gsKick(800)}},1500);addEventListener('online',()=>gsKick(800));
+setInterval(()=>{if(!document.hidden)gsKick(300)},40000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsKick(500)});setTimeout(()=>{const c=gsGet();if(c.on){try{gsInitStamp()}catch(e){}gsKick(800)}},1500);addEventListener('online',()=>gsKick(800));addEventListener('offline',gsBadge);setTimeout(gsBadge,1800);
 function rXt(){xVis();const l=xsl(),s=$('xsel');if(s){const c=s.value;s.innerHTML='<option value="">Service chunein…</option>'+l.map(x=>`<option>${esc(x)}</option>`).join('');s.value=l.includes(c)?c:''}
-$('xl').innerHTML=XT.map((x,i)=>`<span class="chip">${esc(x[0])} · ${R(x[1])} <b onclick="delXt(${i})" style="color:var(--bad);cursor:pointer;margin-left:4px" title="Hatayein">✕</b></span>`).join('')}
+$('xtl').innerHTML=XT.map((x,i)=>`<span class="chip">${esc(x[0])} · ${R(x[1])} <b onclick="delXt(${i})" style="color:var(--bad);cursor:pointer;margin-left:4px" title="Hatayein">✕</b></span>`).join('')}
 function addXt(){const n=$('xsel').value,p=parseFloat($('xpr').value);if(!n){toast('Extra service chunein',1);return}if(!(p>0)){toast('Price likhein',1);return}XT.push([n,Math.round(p)]);$('xsel').value='';$('xpr').value='';$('er').textContent='';rXt();rSl()}
 function delXt(i){XT.splice(i,1);rXt();rSl()}
 function rSxs(){$('sxl').innerHTML=xsl().map((m,i)=>`<span class="chip">${esc(m)} <b onclick="delXs(${i})" style="color:var(--bad);cursor:pointer" title="Hatayein">✕</b></span>`).join('')}
@@ -574,24 +641,26 @@ function delXs(i){const l=xsl().slice();if(l.length<=1){toast('Kam az kam ek ser
 function tg(k){if(SEL.has(k))SEL.delete(k);else{const o=op(k);SEL.set(k,o.length==1?o[0]:null)}rSl()}
 function pk(k,p){SEL.set(k,p);rSl()}
 function pc(k,v){const n=Math.round(parseFloat(v));SEL.set(k,n>0?n:null);const o=op(k),r=$('rb-'+k);if(r)r.textContent=n>0?R(n):'Select rate';const w=r&&r.closest('.sv').nextElementSibling;if(w)w.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',o.includes(n)&&c.textContent.replace(/\D/g,'')==String(n)));$('tt').textContent=R(tot());rvU()}
+let DUPOK=0;
 function saveE(){const AF=$('af').checked,pl=AF?'Applied For':$('pl').value.trim();if(V!='bike'&&!pl){$('er').textContent='Plate number zaroori hai.';return}if(V=='bike'&&!BM){$('er').textContent='Bike model chunein.';return}if(!SEL.size&&!XT.length){$('er').textContent='Kam az kam ek service chunein.';return}if([...SEL.values()].some(p=>p==null)){$('er').textContent='Har service ka rate chunein.';return}$('er').textContent='';
+if(!EID&&!AF&&V!='bike'&&!DUPOK){const fp=fPl(pl),td=D();if(E().some(x=>x.v=='car'&&x.date===td&&x.plate===fp)){ask('Plate '+fp+' aaj pehle se darj hai. Phir bhi nayi entry banayein?',()=>{DUPOK=1;saveE()});return}}DUPOK=0;
 if(BUSY)return;BUSY=1;setTimeout(()=>BUSY=0,900);
-const n=new Date(),e={id:Date.now().toString(),v:V,plate:AF?'Applied For':fPl(pl),model:fN($('md').value.trim()),cust:fN($('cu').value.trim()),phone:fPh($('ph').value.trim()),date:D(n),time:hm(n),grp:(gSync(1)||{}).id,svc:[...SEL.keys()].concat(XT.map(x=>'x:'+x[0])),pay:P,paid:false,note:$('nt').value.trim(),items:[...SEL].concat(XT.map(x=>['x:'+x[0],x[1]])),total:tot()};
+const n=new Date(),e={id:Date.now().toString(),inv:nextInv(D(n)),v:V,plate:AF?'Applied For':fPl(pl),model:fN($('md').value.trim()),cust:fN($('cu').value.trim()),phone:fPh($('ph').value.trim()),date:D(n),time:hm(n),grp:(gSync(1)||{}).id,svc:[...SEL.keys()].concat(XT.map(x=>'x:'+x[0])),pay:P,paid:false,note:$('nt').value.trim(),items:[...SEL].concat(XT.map(x=>['x:'+x[0],x[1]])),total:tot()};
 const a=E(),was=EID;
 if(V=='bike'){const o0=was&&a.find(x=>x.id==was);Object.assign(e,{plate:o0?o0.plate||'':'',cust:o0?o0.cust||'':'',phone:o0?o0.phone||'':'',model:BM})}
-if(was){const i=a.findIndex(x=>x.id==was);if(i>=0){const o=a[i];Object.assign(e,{id:o.id,date:o.date,time:o.time,paid:o.paid!==false?o.paid:false,pay:o.pay||''});if(o.paidAt)e.paidAt=o.paidAt;if(o.ph)e.ph=o.ph;if(o.rcv!=null)e.rcv=o.rcv;if(isP(o)&&e.total>o.total){e.paid=false;e.rcv=o.rcv!=null?o.rcv:o.total;delete e.paidAt}a[i]=e}else a.push(e)}else a.push(e);
+if(was){const i=a.findIndex(x=>x.id==was);if(i>=0){const o=a[i];Object.assign(e,{id:o.id,inv:o.inv||nextInv(o.date),date:o.date,time:o.time,paid:o.paid!==false?o.paid:false,pay:o.pay||''});if(o.paidAt)e.paidAt=o.paidAt;if(o.ph)e.ph=o.ph;if(o.rcv!=null)e.rcv=o.rcv;if(isP(o)&&e.total>o.total){e.paid=false;e.rcv=o.rcv!=null?o.rcv:o.total;delete e.paidAt}a[i]=e}else a.push(e)}else a.push(e);
 const ex=Math.round(parseFloat($('rcvn').value)||0);if(ex>0){const bl=Math.max(0,e.total-(e.rcv||0)),am=Math.min(ex,bl);if(am>0){if(!e.pay)e.pay=P||'cash';e.rcv=(e.rcv||0)+am;(e.ph=e.ph||[]).push({a:am,d:D(n),t:hm(n),m:e.pay});if(e.rcv>=e.total){e.paid=true;e.paidAt=D(n)+' '+hm(n)}}}
 sv('cw_e',a);EID=null;eMode();go('today');toast(was?'Entry update ho gayi':'Entry save ho gayi');$('pl').value=$('md').value=$('cu').value=$('ph').value=$('nt').value='';$('plh').style.display='none';LAST=null;SEL=new Map();XT=[];rXt();BM='';rBm();pm('');$('rcvn').value='';P='';$('af').checked=false;applied(false);gSync();rCm();rSl()}
 function waTxt(s,lines,total,extra){return ['*'+s.name+'*',s.addr,s.phone,''].concat(lines,['','*Total: '+R(total)+'*'],extra||[],['','Shukriya! Thank you!']).join('\n')}
 function rcRender(o){const s=o.s;RC={t:o.t,p:o.phone||'',id:String((o.meta[0]||[])[1]||'').replace(/<[^>]*>/g,'')};
 $('rc').innerHTML=`<div class="rh"><img src="${LG}" alt=""><b>${esc(s.name)}</b><div>${esc(s.addr)}</div><div>${esc(s.phone)}</div></div><hr>${o.meta.map(m=>`<div class="r"><span>${m[0]}</span><span>${m[1]}</span></div>`).join('')}<hr>${o.items.map(i=>`<div class="r"><span>${i[0]}</span><span>${i[1]}</span></div>`).join('')}<hr><div class="r tt"><b>Total</b><b>${R(o.total)}</b></div>${o.note?`<div style="margin-top:8px;color:#555">${esc(o.note)}</div>`:''}<hr><div class="ft">شکریہ! Thank you!</div>`;rsel(o.paid===false?0:1);go('rcpt')}
 function rcpt(e){const s=S(),nm=e.items.map(i=>[sn(i[0]),R(i[1])]);
-const meta=[['Receipt #','<b>'+e.id.slice(-6)+'</b>'],['Date',esc(e.date)+' '+esc(tm(e.time))],['Vehicle',(e.v=='car'?'Car':'Bike')+' '+esc(pl2(e))]];
+const meta=[e.inv?['Invoice #','<b>'+esc(e.inv)+'</b>']:['Receipt #','<b>'+e.id.slice(-6)+'</b>'],['Date',esc(e.date)+' '+esc(tm(e.time))],['Vehicle',(e.v=='car'?'Car':'Bike')+' '+esc(pl2(e))]];
 if(e.model&&e.plate)meta.push(['Model',esc(e.model)]);if(e.cust)meta.push(['Customer',esc(e.cust)]);if(e.phone)meta.push(['Phone',esc(e.phone)]);meta.push(['Payment',esc(pn(e.pay))]);if(!isP(e)&&(e.rcv||0)>0)meta.push(['Received',R(recv(e))],['Balance','<b>'+R(bal(e))+'</b>']);
-const lines=['Receipt #'+e.id.slice(-6),'Date: '+e.date+' '+tm(e.time),'Vehicle: '+(e.v=='car'?'Car':'Bike')+' '+pl2(e),''].concat(nm.map(i=>i[0]+': '+i[1]));
+const lines=[e.inv?'Invoice #'+e.inv:'Receipt #'+e.id.slice(-6),'Date: '+e.date+' '+tm(e.time),'Vehicle: '+(e.v=='car'?'Car':'Bike')+' '+pl2(e),''].concat(nm.map(i=>i[0]+': '+i[1]));
 rcRender({s,meta,paid:e.paid,items:nm,total:e.total,note:e.note,phone:e.phone,t:waTxt(s,lines,e.total)})}
 function viewR(id){const e=E().find(x=>x.id==id);if(e)rcpt(e)}
-function delE(id){const e0=E().find(x=>x.id==id);if(e0&&lockedR(e0)){lockMsg();return}ask('Entry delete karein?',()=>{sv('cw_e',E().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
+function delE(id){const e0=E().find(x=>x.id==id);if(e0&&lockedR(e0)){lockMsg();return}ask('Entry delete karein? (30 din tak Settings > Recycle bin mein rahegi)',()=>{toBin('e',e0);sv('cw_e',E().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
 const row=e=>`<div class="c ent li"><div class="lf"><div class="vi">${ic(e.v=='car'?'car':'bike',22)}</div><div style="min-width:0"><div><span class="plate">${esc(pl2(e))}</span> <span class="mut">${esc([e.plate?e.model:'',e.cust,e.phone].filter(Boolean).join(' · '))}</span></div><div class="sm">${esc(tm(e.time))} · ${e.svc.map(sn).join(', ')}</div></div></div><div class="row" style="align-items:center"><span class="amt">${R(e.total)}</span>${stb('e',e)}<button class="btn b2" onclick="editE('${e.id}')">${ic('plus',16)} Add service</button><button class="btn b2" onclick="viewR('${e.id}')">${ic('receipt',16)} Receipt</button><button class="btn bd own" onclick="delE('${e.id}')" aria-label="Delete">${ic('trash',16)}</button></div></div>`;
 const kpi=(l,v,i,c)=>`<div class="c st"><i class="ico ${c||''}">${ic(i,22)}</i><div><div class="v">${v}</div><div class="l">${l}</div></div></div>`;
 function rToday(){const t=D(),a=E().filter(e=>e.date==t).reverse(),ct=C().filter(e=>e.date==t),ex=X().filter(x=>x.date==t).reduce((q,x)=>q+Number(x.amt),0),inc=a.concat(ct).reduce((s,e)=>s+e.total,0);$('tdl').textContent=dd(t);
@@ -644,7 +713,7 @@ $('dc').innerHTML=ks.map(k=>`<div class="bc" title="${k}: ${R(g[k].i)} / ${R(g[k
 $('dt2').innerHTML=a.length?tbl(a.slice().reverse().slice(0,30)):empty('Is period mein koi entry nahi');rSt()}
 const tbl=a=>`<table><thead><tr><th>Date</th><th></th><th>Plate</th><th>Services</th><th>Amount</th><th>Pay</th></tr></thead><tbody>${a.map(e=>`<tr><td>${e.date}</td><td>${ic(e.v=='car'?'car':'bike',16)}</td><td><span class="plate">${esc(pl2(e))}</span></td><td class="sv2">${e.svc.map(sn).join(', ')}</td><td class="amt">${R(e.total)}</td><td>${esc(pn(e.pay))}</td></tr>`).join('')}</tbody></table>`;
 function fil(){const q=$('rq').value.toLowerCase(),v=$('rv').value,sp=$('rp').value,f=$('rf').value,t=$('rt').value;
-return E().slice().reverse().filter(e=>(v=='all'||e.v==v)&&(sp=='all'||(sp=='paid')==isP(e))&&(!f||e.date>=f)&&(!t||e.date<=t)&&(!q||e.plate.toLowerCase().includes(q)||e.cust.toLowerCase().includes(q)||(e.phone||'').includes(q)||(e.model||'').toLowerCase().includes(q)))}
+return E().slice().reverse().filter(e=>(v=='all'||e.v==v)&&(sp=='all'||(sp=='paid')==isP(e))&&(!f||e.date>=f)&&(!t||e.date<=t)&&(!q||e.plate.toLowerCase().includes(q)||e.cust.toLowerCase().includes(q)||(e.phone||'').includes(q)||(e.model||'').toLowerCase().includes(q)||(e.inv||'').toLowerCase().includes(q)))}
 function rRecF(){RL=50;rRec()}
 function rRec(){const a=fil(),sh=a.slice(0,RL);$('rs').textContent=a.length+' entries · '+R(a.reduce((s,e)=>s+e.total,0));
 $('rt2').innerHTML=a.length?`<table class="rt"><thead><tr><th>Date</th><th>Time</th><th></th><th>Plate</th><th>Model</th><th>Customer</th><th>Phone</th><th>Services</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>${sh.map(e=>`<tr><td data-l="Date">${e.date}</td><td data-l="Time">${esc(tm(e.time))}</td><td data-l="Type">${ic(e.v=='car'?'car':'bike',16)}</td><td data-l="Plate"><span class="plate">${esc(pl2(e))}</span></td><td data-l="Model">${esc(e.model)||'—'}</td><td data-l="Customer">${esc(e.cust)||'—'}</td><td data-l="Phone">${esc(e.phone)||'—'}</td><td data-l="Services" class="sv2">${e.svc.map(sn).join(', ')}</td><td data-l="Amount" class="amt">${R(e.total)}</td><td data-l="Status">${stb('e',e)}</td><td class="act"><button class="btn b2" onclick="editE('${e.id}')">${ic('plus',16)} Add service</button><button class="btn b2" onclick="viewR('${e.id}')">${ic('receipt',16)} Receipt</button><button class="btn bd own" onclick="delE('${e.id}')" aria-label="Delete">${ic('trash',16)}</button></td></tr>`).join('')}</tbody></table>`:empty('Koi record nahi mila');
@@ -700,19 +769,19 @@ function cc(){const rt=parseFloat($('c_r').value)||0;let ar=0;CR.forEach((r,i)=>
 function saveC(){const nm=fN($('c_n').value.trim()),rt=parseFloat($('c_r').value)||0,rows=CR.map(r=>[parseFloat(r.l)||0,parseFloat(r.w)||0,parseInt(r.q)||0]).filter(r=>r[0]>0&&r[1]>0&&r[2]>0);
 if(!nm){$('c_e').textContent='Customer ka naam likhein.';return}if(!rt){$('c_e').textContent='Price per sq ft likhein.';return}if(!rows.length){$('c_e').textContent='Length, width aur quantity likhein.';return}$('c_e').textContent='';
 if(BUSY)return;BUSY=1;setTimeout(()=>BUSY=0,900);
-const ar=rows.reduce((q,r)=>q+r[0]*r[1]*r[2],0),n=new Date(),e={id:Date.now().toString(),name:nm,phone:fPh($('c_p').value.trim()),date:D(n),time:hm(n),rate:rt,rows,area:ar,total:Math.round(ar*rt),paid:!!CPS};
+const ar=rows.reduce((q,r)=>q+r[0]*r[1]*r[2],0),n=new Date(),e={id:Date.now().toString(),inv:nextInv(D(n)),name:nm,phone:fPh($('c_p').value.trim()),date:D(n),time:hm(n),rate:rt,rows,area:ar,total:Math.round(ar*rt),paid:!!CPS};
 const l=C();l.push(e);sv('cw_c',l);toast('Carpet entry save ho gayi');$('c_n').value=$('c_p').value=$('c_r').value='';CR=[{l:'',w:'',q:1}];CPS=1;rRows();rCar()}
 function rCar(){const m=$('c_m').value,a=C().filter(x=>!m||x.date.startsWith(m)).sort((p,q)=>(q.date+q.time).localeCompare(p.date+p.time));$('c_s').textContent=a.length+' entries · '+R(a.reduce((q,x)=>q+x.total,0));$('c_l').innerHTML=a.length?a.map(crow).join(''):empty('Koi carpet entry nahi')}
-function rcptC(e){const s=S(),meta=[['Receipt #','<b>'+e.id.slice(-6)+'</b>'],['Date',dd(e.date,e.time)],['Customer',esc(e.name)]];if(e.phone)meta.push(['Phone',esc(e.phone)]);
+function rcptC(e){const s=S(),meta=[e.inv?['Invoice #','<b>'+esc(e.inv)+'</b>']:['Receipt #','<b>'+e.id.slice(-6)+'</b>'],['Date',dd(e.date,e.time)],['Customer',esc(e.name)]];if(e.phone)meta.push(['Phone',esc(e.phone)]);
 const items=e.rows.map(r=>[r[0]+' × '+r[1]+' ft × '+r[2],(r[0]*r[1]*r[2]).toFixed(2)+' sq ft']);items.push(['Total area',e.area.toFixed(2)+' sq ft'],['Rate',R(e.rate)+' / sq ft']);
-const lines=['Receipt #'+e.id.slice(-6),'Date: '+dd(e.date,e.time),'Customer: '+e.name,''].concat(items.map(i=>i[0]+': '+i[1]));
+const lines=[e.inv?'Invoice #'+e.inv:'Receipt #'+e.id.slice(-6),'Date: '+dd(e.date,e.time),'Customer: '+e.name,''].concat(items.map(i=>i[0]+': '+i[1]));
 rcRender({s,meta,paid:e.paid,items,total:e.total,phone:e.phone,t:waTxt(s,lines,e.total)})}
 function viewC(id){const e=C().find(x=>x.id==id);if(e)rcptC(e)}
-function delC(id){const c0=C().find(x=>x.id==id);if(c0&&lockedR(c0)){lockMsg();return}ask('Entry delete karein?',()=>{sv('cw_c',C().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
-function delX(id){const x0=X().find(x=>x.id==id);if(x0&&lockedR(x0)){lockMsg();return}ask('Delete?',()=>{sv('cw_x',X().filter(x=>x.id!=id));toast('Expense delete ho gaya');rX()})}
+function delC(id){const c0=C().find(x=>x.id==id);if(c0&&lockedR(c0)){lockMsg();return}ask('Entry delete karein? (30 din tak Settings > Recycle bin mein rahegi)',()=>{toBin('c',c0);sv('cw_c',C().filter(e=>e.id!=id));toast('Entry delete ho gayi');go(document.querySelector('.pg.on').id.slice(2))})}
+function delX(id){const x0=X().find(x=>x.id==id);if(x0&&lockedR(x0)){lockMsg();return}ask('Delete? (30 din tak Settings > Recycle bin mein rahega)',()=>{toBin('x',x0);sv('cw_x',X().filter(x=>x.id!=id));toast('Expense delete ho gaya');rX()})}
 
 /* ---- Receipt as PNG: draw #rc onto a canvas (works offline) ---- */
-function rcCanvas(){const rc=$('rc'),W=520,PAD=26,sc=2,paid=rc.classList.contains('paid'),F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';
+function rcCanvas(TW){const rc=$('rc'),W=TW||520,PAD=TW?10:26,sc=TW?1:2,paid=rc.classList.contains('paid'),F='system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif';
 const img=new Image();img.src=LG;
 return (img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(()=>{
 const lay=(ctx,draw)=>{let y=PAD;const IW=W-PAD*2;
